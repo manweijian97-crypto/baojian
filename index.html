@@ -3,181 +3,269 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"/>
-<title>宝剑 · 宏观策略终端</title>
+<title>宝剑 · 江山时序终端</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:#030712;color:#dbeafe;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:hidden}
-.bg{position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(34,211,238,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.05) 1px,transparent 1px);background-size:28px 28px}
-.bg2{position:fixed;inset:0;z-index:0;background:radial-gradient(300px 200px at 20% 10%,rgba(34,211,238,.16),transparent 60%),radial-gradient(300px 200px at 85% 20%,rgba(167,139,250,.12),transparent 60%)}
-.hdr{position:sticky;top:0;z-index:20;background:rgba(4,11,22,.92);backdrop-filter:blur(6px);border-bottom:1px solid rgba(34,211,238,.2);padding:8px 10px}
+html,body{margin:0;padding:0;background:#101412;color:#e5decf;font-family:"Songti SC","Noto Serif SC",serif;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:0;background:
+ radial-gradient(500px 300px at 15% 8%,rgba(201,169,110,.14),transparent 60%),
+ radial-gradient(500px 320px at 85% 15%,rgba(91,140,122,.12),transparent 60%),
+ linear-gradient(180deg,#121714,#0b0f0d)}
+.bg:after{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(201,169,110,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,110,.05) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.hdr{position:sticky;top:0;z-index:20;background:rgba(16,20,18,.94);backdrop-filter:blur(6px);border-bottom:1px solid rgba(201,169,110,.3);padding:8px 10px}
 .hdr-top{display:flex;align-items:center;justify-content:space-between}
-.brand{color:#a5f3fc;font-weight:700;letter-spacing:2px;font-size:15px;text-shadow:0 0 8px rgba(34,211,238,.5)}
-.ticker-wrap{overflow:hidden;margin-top:6px}
-.ticker{display:inline-flex;white-space:nowrap;animation:tick 24s linear infinite;font-size:10px}
+.brand{color:#e2c48d;font-weight:700;letter-spacing:3px;font-size:16px;text-shadow:0 0 10px rgba(201,169,110,.35)}
+.ticker-wrap{overflow:hidden;margin-top:6px;border-top:1px solid rgba(201,169,110,.12);padding-top:4px}
+.ticker{display:inline-flex;white-space:nowrap;animation:tick 26s linear infinite;font-size:11px}
 @keyframes tick{to{transform:translateX(-50%)}}
-.view{position:relative;z-index:1;padding:10px 10px 70px}
-.hud{background:rgba(7,17,30,.92);border:1px solid rgba(34,211,238,.22);border-radius:10px;padding:10px;margin-bottom:8px;position:relative}
-.hud:before{content:"";position:absolute;left:-1px;top:-1px;width:8px;height:8px;border-left:2px solid #22d3ee;border-top:2px solid #22d3ee}
-.title{font-size:12px;color:#a5f3fc;font-weight:700}
-.sub{font-size:9px;color:rgba(34,211,238,.6);letter-spacing:1.5px}
+.view{position:relative;z-index:1;padding:10px 10px 72px}
+.hud{background:linear-gradient(180deg,rgba(27,32,28,.94),rgba(18,22,19,.96));border:1px solid rgba(201,169,110,.32);border-radius:6px;padding:10px;margin-bottom:9px;position:relative;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.hud:before,.hud:after{content:"";position:absolute;width:10px;height:10px;border-color:#c9a96e;opacity:.8}
+.hud:before{left:-1px;top:-1px;border-left:2px solid;border-top:2px solid}
+.hud:after{right:-1px;bottom:-1px;border-right:2px solid;border-bottom:2px solid}
+.title{font-size:13px;color:#ead2a2;font-weight:700}
+.sub{font-size:10px;color:#a68d5e;letter-spacing:2px}
 .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.tag{font-size:10px;padding:3px 7px;border-radius:6px;border:1px solid #334155;color:#94a3b8;background:transparent;cursor:pointer}
-.tag.on{border-color:#22d3ee;color:#a5f3fc}
-.card{padding:8px;border-radius:8px;background:#061422;border:1px solid #1e293b;margin-bottom:6px;cursor:pointer}
-.card:active{border-color:#22d3ee}
-.line{font-size:10px;color:#cbd5e1;line-height:1.6}
-.k{color:#94a3b8}.g{color:#34d399}.r{color:#fb7185}.y{color:#f59e0b}.c{color:#67e8f9}
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(4,11,22,.95);border-top:1px solid rgba(34,211,238,.2);display:flex;overflow-x:auto}
+.tag{font-size:11px;padding:4px 8px;border-radius:4px;border:1px solid rgba(201,169,110,.3);color:#bfb39c;background:rgba(201,169,110,.05);cursor:pointer}
+.tag.on{border-color:#c9a96e;color:#f0d9a8;background:rgba(201,169,110,.16)}
+.card{padding:8px;border-radius:5px;background:rgba(34,40,35,.75);border:1px solid rgba(201,169,110,.2);margin-bottom:6px;cursor:pointer}
+.card:active{border-color:#c9a96e}
+.line{font-size:11px;color:#d8d0c0;line-height:1.7}
+.k{color:#8f897d}.g{color:#69a38c}.r{color:#d15b4f}.y{color:#d4a24c}.c{color:#e2c48d}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(13,17,15,.97);border-top:1px solid rgba(201,169,110,.3);display:flex;overflow-x:auto}
 .nav::-webkit-scrollbar{display:none}
-.nav button{flex:0 0 auto;padding:9px 10px;font-size:10px;color:#64748b;background:none;border:none;cursor:pointer}
-.nav button.on{color:#22d3ee}
-.mask{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55)}
-.drawer{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#071322;border-top:1px solid #22d3ee;border-radius:14px 14px 0 0;max-height:78vh;overflow-y:auto;padding:12px;box-shadow:0 -10px 30px rgba(0,0,0,.6)}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.map{position:relative;height:240px;border-radius:10px;background:#04101f;border:1px solid rgba(34,211,238,.2);overflow:hidden}
-.map .pt{position:absolute;font-size:9px;padding:2px 4px;border-radius:4px;background:rgba(34,211,238,.15);border:1px solid rgba(34,211,238,.4);color:#cffafe;cursor:pointer;white-space:nowrap}
+.nav button{flex:0 0 auto;padding:10px 11px;font-size:11px;color:#8f897d;background:none;border:none;cursor:pointer;font-family:inherit}
+.nav button.on{color:#e2c48d;border-bottom:2px solid #c9a96e}
+.mask{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.65)}
+.drawer{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#171c18;border-top:2px solid #c9a96e;border-radius:12px 12px 0 0;max-height:82vh;overflow-y:auto;padding:12px;box-shadow:0 -12px 35px rgba(0,0,0,.75)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px solid rgba(201,169,110,.2);padding-bottom:6px}
+.map{position:relative;height:360px;border-radius:6px;overflow:hidden;border:1px solid rgba(201,169,110,.35);background:#08100d url('deepseek_20261215_36f59d.png') center/cover no-repeat;filter:sepia(.45) hue-rotate(-8deg) saturate(.78) contrast(1.08) brightness(.82)}
+.map-veil{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,transparent 30%,rgba(10,14,12,.65) 100%)}
+.pt{position:absolute;font-size:10px;padding:3px 6px;border-radius:4px;background:rgba(16,20,18,.82);border:1px solid rgba(201,169,110,.65);color:#f0d9a8;cursor:pointer;white-space:nowrap;box-shadow:0 0 8px rgba(0,0,0,.6)}
+.pt:active{background:rgba(201,169,110,.35)}
+.bar-wrap{margin-bottom:7px}
+.bar-bg{height:7px;background:#252b26;border-radius:4px;overflow:hidden}
+.bar-fg{height:7px;border-radius:4px}
+.kg-node{display:inline-block;padding:5px 9px;margin:4px;border-radius:16px;border:1px solid rgba(201,169,110,.45);background:rgba(201,169,110,.1);color:#ead2a2;font-size:11px;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="bg"></div><div class="bg2"></div>
+<div class="bg"></div>
 <header class="hdr">
-  <div class="hdr-top"><div class="brand">⚔ 宝剑</div><span class="tag on">LIVE</span></div>
+  <div class="hdr-top"><div class="brand">⚔ 宝剑 · 江山时序</div><span class="tag on">舆图终端</span></div>
   <div class="ticker-wrap"><div class="ticker" id="ticker"></div></div>
 </header>
 <main id="view" class="view"></main>
 <nav class="nav" id="nav"></nav>
 <div id="mask" class="mask" style="display:none"></div>
 <div id="drawer" class="drawer" style="display:none">
-  <div class="drawer-head"><div class="title" id="drawer-title"></div><button class="tag" id="drawer-close">关闭</button></div>
+  <div class="drawer-head"><div class="title" id="drawer-title"></div><button class="tag" id="drawer-close">收起</button></div>
   <div id="drawer-body"></div>
 </div>
 
 <script>
 window.TABS=["态势","地图","推演","策略","历史","训练","复盘","知识库","市场"];
-window.TICKER=[["上证",3387.56,.48],["标普",5976.97,.72],["黄金",3362.8,1.26],["原油",78.4,-.35],["美元",104.2,.15],["VIX",18.65,-2.1]];
-window.COUNTRIES=[
-{id:"cn",n:"中国",flag:"🇨🇳",sc:"过渡",risk:"中",brief:"制造+出口大国，地产调整，科技制造转型。",macro:"GDP中速/通胀低/利率低/汇率受控/债务需化",industries:["制造","新能源","地产","互联网","军工"],companies:["宁德时代","比亚迪","茅台","中芯国际"],commodities:["原油(进口)","铁矿石(进口)","稀土(出口)","粮食(部分进口)"],stock:"上证/深成/创业板/恒指 · 金融/制造/科技 · 估值中位",futures:"上期所/大商所 · 原油/铁矿/铜/黄金 · 进口依赖高",history:[["1990s","市场化改革","分税制/股市建立/汇改","先波动后成长"],["2001","入世","出口驱动/制造崛起","周期与出口链强"],["2008","四万亿","强刺激/基建地产","商品与周期强"],["2015","股灾/汇改","杠杆牛破裂/汇率波动","先剧烈后干预"],["2018","贸易摩擦","去杠杆+外部冲击","出口承压"],["2021","监管收紧","教培/平台/地产重构","行业格局重构"],["2023+","转型期","地产调整/科技制造/托底","结构分化"]]},
-{id:"us",n:"美国",flag:"🇺🇸",sc:"紧缩",risk:"中高",brief:"科技与金融主导，高利率与通胀博弈。",macro:"增长韧/通胀中高/利率高/美元强/债务高",industries:["科技","金融","能源","军工","消费"],companies:["苹果","英伟达","微软","摩根大通"],commodities:["原油(产/消费)","天然气","黄金(定价)","农产品"],stock:"标普/纳指/道指 · 科技权重高 · 估值高位",futures:"CME/NYMEX · 原油/黄金/美债期货 · 定价中心",history:[["1970s","滞胀","石油危机/高通胀/沃尔克加息","能源强/成长杀估值"],["1980s","里根时代","减税/放松/美元强","长牛起点"],["1990s","新经济","科技繁荣/全球化","成长领涨"],["2008","金融危机","地产泡沫/信用收缩","先崩后救"],["2020","疫情宽松","无限QE/财政刺激","V型反弹"],["2022","加息周期","高通胀/快速加息","成长杀估值"]]},
-{id:"jp",n:"日本",flag:"🇯🇵",sc:"通缩",risk:"中低",brief:"长期通缩后通胀回归，日元波动大。",macro:"增长弱/通胀回升/利率低/汇率波动/债务高",industries:["汽车","电子","材料","金融"],companies:["丰田","索尼","三菱","任天堂"],commodities:["原油(进口)","天然气(进口)","粮食(进口)"],stock:"日经/TOPIX · 制造与出口 · 估值中位",futures:"OSE/TOCOM · 股指/原油/贵金属",history:[["1980s","泡沫","资产泡沫/股市房市暴涨","繁荣顶点"],["1990s","失去十年","泡沫破裂/通缩/债务收缩","长期低增长"],["2013","安倍经济学","QQE/日元贬值","股市修复"],["2022+","通胀回归","加息预期/汇率波动","结构变化"]]},
-{id:"sa",n:"沙特/中东",flag:"🇸🇦",sc:"乱世",risk:"高",brief:"能源核心，地缘冲突与油价高度敏感。",macro:"增长受油价影响/通胀中/利率随美元/汇率盯住",industries:["能源","化工","主权基金","旅游"],companies:["沙特阿美","SABIC"],commodities:["原油(出口)","天然气","化工品"],stock:"Tadawul · 能源权重高",futures:"ICE/Brent · 原油定价核心",history:[["1973","石油禁运","战争/禁运/油价4倍","能源强/全球滞胀"],["1990","海湾战争","入侵/油价脉冲","短期波动"],["2014","油价崩","供给过剩/价格战","财政承压"],["2022","俄乌冲突","能源冲击/油价高","能源强势"]]},
-{id:"eu",n:"欧洲",flag:"🇪🇺",sc:"滞胀",risk:"中高",brief:"能源依赖高，增长弱，通胀与财政分化。",macro:"增长弱/通胀中高/利率中/能源依赖",industries:["汽车","化工","能源","金融"],companies:["大众","空客","壳牌","西门子"],commodities:["天然气(进口)","原油(进口)","农产品"],stock:"STOXX/DAX/FTSE · 制造与金融",futures:"ICE/Eurex · 天然气/原油/利率",history:[["1970s","滞胀","石油危机/高通胀","承压"],["2010","欧债危机","主权债务/紧缩","先崩后救"],["2022","能源危机","俄气断供/通胀","能源冲击"]]}
-];
-window.ORCH=[["乱世果园","高","黄金/能源/必需/现金","成长/高杠杆","防御60/均衡30/进攻10"],["滞胀果园","中高","商品/通胀挂钩/价值","长债/成长","均衡偏防御"],["盛世果园","中","成长/周期/信用债/科技","过多现金","进攻60/均衡30/防御10"],["通缩果园","中低","长债/高股息/必需/现金","周期/商品","防御70/均衡20/进攻10"],["紧缩果园","中高","现金/短债/价值/能源","成长/长债","防御50/均衡40/进攻10"],["托底果园","中","政策受益/错杀/高弹性","基本面恶化","均衡偏进攻"],["过渡果园","不确定","现金/分批/对冲/黄金","满仓单边","均衡+高现金"]];
-window.HIST=[["1973 石油危机","地缘→能源→通胀→加息→成长杀估值","能源强/成长回撤"],["2008 粮食危机","天气→减产→出口限制→粮价→通胀","政策干预后回落"],["2008 金融危机","违约→信用收缩→需求塌→救市","先通缩后强刺激"],["2015 汇改","汇率波动→资本流动→收紧","短期剧烈后干预"],["2021 教培监管","政策突变→预期逆转→估值塌","行业重构"],["2022 俄乌冲突","冲突→能源粮食→通胀→加息","能源强/成长回撤"],["2023 硅谷银行","加息→浮亏→挤兑→兜底","快速救助后企稳"]];
-window.VARS=["加息","降息","地缘升级","地缘缓和","供给短缺","供给过剩","信用收缩","信用扩张","监管收紧","政策宽松","流动性危机","流动性救助","增长回升","衰退","汇率冲击","汇率稳定","财政赤字","财政紧缩","贸易摩擦","贸易缓和"];(function(){
-const view=document.getElementById("view");
-const nav=document.getElementById("nav");
-const ticker=document.getElementById("ticker");
-const mask=document.getElementById("mask");
-const drawer=document.getElementById("drawer");
-const dTitle=document.getElementById("drawer-title");
-const dBody=document.getElementById("drawer-body");
-document.getElementById("drawer-close").onclick=closeDrawer;
-mask.onclick=closeDrawer;
+window.TICKER=[["上证",3387.56,.48],["标普",5976.97,.72],["黄金",3362.8,1.26],["原油",78.4,-.35],["美元",104.2,.15],["VIX",18.65,-2.1],["BTC",68420,1.84]];
 
-let state={tab:"态势",country:"cn",varSel:"加息",picked:[],submitted:false};
+window.COUNTRIES=[
+{id:"cn",n:"中国",flag:"🇨🇳",sc:"过渡",risk:"中",brief:"制造与出口大国，地产调整，科技制造转型。",macro:"GDP中速 / 通胀低 / 利率低 / 汇率受控 / 化债推进",industries:["制造","新能源","地产","互联网","军工"],companies:["宁德时代","比亚迪","茅台","中芯国际"],commodities:["原油(进口)","铁矿石(进口)","稀土(出口)","粮食(部分进口)"],stock:"上证 / 深成 / 创业板 / 恒指 · 估值中位",futures:"上期所 / 大商所 · 原油 / 铁矿 / 铜 / 黄金",history:[["1990s","市场化改革","分税制/股市建立/汇改","先波动后成长"],["2001","入世","出口驱动/制造崛起","周期与出口链强"],["2008","四万亿","强刺激/基建地产","商品与周期强"],["2015","股灾/汇改","杠杆牛破裂/汇率波动","先剧烈后干预"],["2018","贸易摩擦","去杠杆+外部冲击","出口承压"],["2021","监管收紧","教培/平台/地产重构","行业格局重构"],["2023+","转型期","地产调整/科技制造/化债","结构分化"]]},
+{id:"us",n:"美国",flag:"🇺🇸",sc:"紧缩",risk:"中高",brief:"科技与金融主导，高利率与通胀博弈。",macro:"增长韧 / 通胀中高 / 利率高 / 美元强 / 债务高",industries:["科技","金融","能源","军工","消费"],companies:["苹果","英伟达","微软","摩根大通"],commodities:["原油(产/消)","天然气","黄金(定价)","农产品"],stock:"标普 / 纳指 / 道指 · 科技权重高",futures:"CME / NYMEX · 原油 / 黄金 / 美债期货",history:[["1970s","滞胀","石油危机/沃尔克加息","能源强/成长杀估值"],["1980s","里根时代","减税/放松/美元强","长牛起点"],["1990s","新经济","科技繁荣/全球化","成长领涨"],["2008","金融危机","地产泡沫/信用收缩","先崩后救"],["2020","疫情宽松","无限QE/财政刺激","V型反弹"],["2022","加息周期","高通胀/快速加息","成长杀估值"]]},
+{id:"jp",n:"日本",flag:"🇯🇵",sc:"通缩",risk:"中低",brief:"长期通缩后通胀回归，日元波动大。",macro:"增长弱 / 通胀回升 / 利率低 / 债务高",industries:["汽车","电子","材料","金融"],companies:["丰田","索尼","三菱","任天堂"],commodities:["原油(进口)","天然气(进口)","粮食(进口)"],stock:"日经225 / TOPIX · 估值中位",futures:"OSE / TOCOM · 股指 / 原油 / 贵金属",history:[["1980s","泡沫","资产泡沫/股市房市暴涨","繁荣顶点"],["1990s","失去十年","泡沫破裂/通缩","长期低增长"],["2013","安倍经济学","QQE/日元贬值","股市修复"],["2022+","通胀回归","加息预期/汇率波动","结构变化"]]},
+{id:"sa",n:"中东",flag:"🇸🇦",sc:"乱世",risk:"高",brief:"能源核心，地缘冲突与油价高度敏感。",macro:"增长受油价影响 / 利率随美元 / 汇率盯住",industries:["能源","化工","主权基金","旅游"],companies:["沙特阿美","SABIC"],commodities:["原油(出口)","天然气","化工品"],stock:"Tadawul · 能源权重高",futures:"ICE/Brent · 原油定价核心",history:[["1973","石油禁运","战争/禁运/油价4倍","能源强/全球滞胀"],["1990","海湾战争","入侵/油价脉冲","短期波动"],["2014","油价崩","供给过剩/价格战","财政承压"],["2022","俄乌冲突","能源冲击/油价高","能源强势"]]},
+{id:"eu",n:"欧洲",flag:"🇪🇺",sc:"滞胀",risk:"中高",brief:"能源依赖高，增长弱，通胀与财政分化。",macro:"增长弱 / 通胀中高 / 能源依赖",industries:["汽车","化工","能源","金融"],companies:["大众","空客","壳牌","西门子"],commodities:["天然气(进口)","原油(进口)","农产品"],stock:"STOXX600 / DAX / FTSE",futures:"ICE / Eurex · 天然气 / 原油 / 利率",history:[["1970s","滞胀","石油危机/高通胀","承压"],["2010","欧债危机","主权债务/紧缩","先崩后救"],["2022","能源危机","俄气断供/通胀","能源冲击"]]},
+{id:"ru",n:"俄罗斯",flag:"🇷🇺",sc:"乱世",risk:"高",brief:"能源与资源出口国，制裁重定价。",macro:"受油价影响 / 通胀中高 / 制裁压力",industries:["能源","军工","农业","金属"],companies:["俄气","俄油","Rosatom"],commodities:["原油(出口)","天然气(出口)","小麦(出口)"],stock:"MOEX · 能源权重高",futures:"MOEX/ICE · 原油 / 天然气 / 小麦",history:[["1991","苏联解体","休克疗法","剧烈波动"],["1998","债务违约","卢布危机","金融冲击"],["2014","克里米亚","制裁/卢布贬值","资本外流"],["2022","俄乌冲突","制裁/能源断供","供应链重构"]]},
+{id:"in",n:"印度",flag:"🇮🇳",sc:"盛世",risk:"中",brief:"人口红利+制造服务双驱动。",macro:"增长高 / 通胀中 / 卢比波动 / 外储改善",industries:["IT","医药","制造","能源","金融"],companies:["塔塔","信实","Infosys"],commodities:["原油(进口)","黄金(进口)","农产品"],stock:"SENSEX / NIFTY · 金融IT权重高",futures:"NSE/MCX · 指数 / 黄金 / 原油",history:[["1991","汇改自由化","开放/汇率调整","增长起点"],["2008","金融危机","外资流出","政策刺激"],["2016","废钞令","现金短缺","短期阵痛"],["2020","疫情冲击","需求塌缩","V型反弹"]]},
+{id:"au",n:"澳洲",flag:"🇦🇺",sc:"过渡",risk:"中低",brief:"资源出口国，铁矿/煤炭依赖中国需求。",macro:"增长中 / 汇率商品货币",industries:["矿业","农业","金融","教育"],companies:["必和必拓","力拓","FMG"],commodities:["铁矿石(出口)","煤炭(出口)","锂(出口)"],stock:"ASX200 · 矿业金融权重高",futures:"ASX/SGX · 铁矿 / 煤炭 / 指数",history:[["2000s","资源繁荣","中国需求/商品牛市","矿业强"],["2008","金融危机","商品崩","先跌后稳"],["2022","加息周期","利率上行/房价承压","分化"]]},
+{id:"br",n:"巴西",flag:"🇧🇷",sc:"滞胀",risk:"中高",brief:"农产品与铁矿出口国。",macro:"增长中低 / 通胀中高 / 利率高",industries:["农业","矿业","能源","金融"],companies:["淡水河谷","巴西石油","JBS"],commodities:["大豆(出口)","铁矿石(出口)","咖啡"],stock:"Bovespa · 资源权重高",futures:"B3 · 商品 / 汇率 / 利率",history:[["1990s","恶性通胀","通胀失控","改革稳定"],["2008","金融危机","商品崩","先跌后稳"],["2015","政治危机","腐败调查/衰退","承压"],["2020","疫情","需求冲击","反弹"]]},
+{id:"sea",n:"东南亚",flag:"🌏",sc:"盛世",risk:"中",brief:"制造转移受益，出口依赖高。",macro:"增长中高 / 外资流入 / 汇率敏感",industries:["制造","电子","旅游","农业"],companies:["台积电(台)","三星(越)","Grab"],commodities:["棕榈油(出口)","橡胶","电子元件"],stock:"STI / SET / JCI / KLCI",futures:"SGX/BMD · 棕榈油 / 橡胶 / 指数",history:[["1997","亚洲金融危机","汇率崩/外流","重创"],["2008","金融危机","出口下滑","刺激"],["2018","贸易摩擦","制造转移","部分受益"],["2020","疫情","旅游冲击","复苏分化"]]}
+];
+
+window.ORCH=[["乱世果园","高","黄金/能源/必需/现金","成长/高杠杆","防御60/均衡30/进攻10"],["滞胀果园","中高","商品/通胀挂钩/价值","长债/成长","均衡偏防御"],["盛世果园","中","成长/周期/信用债/科技","过多现金","进攻60/均衡30/防御10"],["通缩果园","中低","长债/高股息/必需/现金","周期/商品","防御70/均衡20/进攻10"],["紧缩果园","中高","现金/短债/价值/能源","成长/长债","防御50/均衡40/进攻10"],["托底果园","中","政策受益/错杀/高弹性","基本面恶化","均衡偏进攻"],["过渡果园","不确定","现金/分批/对冲/黄金","满仓单边","均衡+高现金"],["复苏果园","中","周期/金融/信用债","长债/现金","进攻50/均衡40/防御10"],["过热果园","中高","商品/周期/能源","长债/成长","均衡偏进攻"]];
+
+window.HIST=[
+["前307","赵武灵王胡服骑射","军事改革/赵国强盛"],
+["前249","楚废鲁；秦灭东周置三川郡","小国消亡/秦推进"],
+["前230","秦灭韩","统一序幕"],
+["前221","秦统一六国","郡县制/统一度量衡"],
+["前209","陈胜吴广起义","秦衰"],
+["184","黄巾起义","东汉衰亡"],
+["618","唐朝建立","盛世开启"],
+["960","北宋建立","经济文化繁荣"],
+["1368","明朝建立","重建秩序"],
+["1911","辛亥革命","帝制终结"],
+["1973 石油危机","地缘→能源→通胀→加息→成长杀估值","能源强/成长回撤"],
+["1997 亚洲金融危机","汇率崩→资本外流→危机","区域重创"],
+["2008 金融危机","违约→信用收缩→救市","先通缩后强刺激"],
+["2015 汇改","汇率波动→资本流动→收紧","短期剧烈"],
+["2021 教培监管","政策突变→预期逆转→估值塌","行业重构"],
+["2022 俄乌冲突","冲突→能源粮食→通胀→加息","能源强/成长回撤"],
+["2023 硅谷银行","加息→浮亏→挤兑→兜底","快速救助企稳"]
+];
+
+window.MARKET={
+stock:[
+{n:"中国股市",idx:"上证/深成/创业板/恒指",cty:"中国",driver:"政策/盈利/汇率/地产",chain:"政策→流动性→估值→盈利",win:"金融/制造/科技",lose:"地产链/外需",hist:"2015股灾 / 2021监管"},
+{n:"美国股市",idx:"标普500/纳指/道指",cty:"美国",driver:"利率/通胀/盈利/AI",chain:"利率→折现率→估值→盈利",win:"科技/金融/能源",lose:"长久期/高杠杆",hist:"2008危机 / 2022加息"},
+{n:"日本股市",idx:"日经225/TOPIX",cty:"日本",driver:"日元/出口/通胀/政策",chain:"汇率→出口→盈利→估值",win:"汽车/电子/材料",lose:"内需/金融",hist:"1990泡沫 / 2013安倍"},
+{n:"欧洲股市",idx:"STOXX600/DAX/FTSE",cty:"欧洲",driver:"能源/增长/利率",chain:"能源→成本→利润→估值",win:"能源/军工/金融",lose:"化工/汽车",hist:"2010欧债 / 2022能源"},
+{n:"印度股市",idx:"SENSEX/NIFTY",cty:"印度",driver:"增长/外资/通胀",chain:"增长→盈利→外资→估值",win:"IT/金融/内需",lose:"能源进口/通胀",hist:"2008危机 / 2020疫情"},
+{n:"澳洲股市",idx:"ASX200",cty:"澳洲",driver:"中国需求/商品/利率",chain:"商品→盈利→汇率→估值",win:"矿业/金融",lose:"内需/地产",hist:"2008商品崩 / 2022加息"}
+],
+fut:[
+{n:"原油期货",ex:"NYMEX/ICE/上期所",cty:"沙特/俄/美/中",driver:"地缘/供给/库存/美元",chain:"地缘→供给→运价→通胀",win:"能源/上游",lose:"航空/化工/物流",hist:"1973禁运 / 2022俄乌"},
+{n:"黄金期货",ex:"COMEX/上期所",cty:"美/中/澳",driver:"利率/美元/避险/央行",chain:"实际利率→美元→避险→金价",win:"黄金/避险",lose:"风险资产/美元",hist:"2008危机 / 2020宽松"},
+{n:"铁矿石期货",ex:"大商所/新交所",cty:"澳/巴/中",driver:"地产/基建/供给",chain:"需求→钢厂→铁矿→价格",win:"矿山/航运",lose:"钢厂/地产链",hist:"2015过剩 / 2016供给侧"},
+{n:"铜期货",ex:"LME/COMEX/上期所",cty:"智利/秘鲁/中",driver:"增长/电网/新能源",chain:"需求→库存→铜价→通胀",win:"矿山/新能源",lose:"下游制造",hist:"2008危机 / 2021新能源"},
+{n:"大豆期货",ex:"CBOT/大商所",cty:"美/巴/中",driver:"天气/减产/出口",chain:"天气→减产→出口限制→粮价",win:"农业/化肥",lose:"养殖/食品加工",hist:"2008粮食危机 / 2012干旱"},
+{n:"天然气期货",ex:"NYMEX/ICE",cty:"俄/美/卡/欧",driver:"地缘/天气/库存",chain:"地缘→供给→库存→气价",win:"天然气/上游",lose:"化工/电力/欧洲制造",hist:"2022能源危机 / 2014寒冬"}
+]};
+
+window.KG=[
+{n:"加息",def:"提高资金成本，压缩估值与需求",rel:["美债收益率↑","成长股承压","美元↑","紧缩果园"],hist:"2022全球加息"},
+{n:"通胀",def:"物价持续上涨，侵蚀购买力",rel:["能源/商品↑","黄金↑","央行加息","滞胀果园"],hist:"1970s滞胀"},
+{n:"地缘冲突",def:"供给与避险重定价",rel:["原油↑","运价↑","黄金↑","军工强","乱世果园"],hist:"1973/2022"},
+{n:"信用收缩",def:"违约与融资收缩，需求下滑",rel:["利差↑","银行承压","国债强","通缩果园"],hist:"2008/2023"},
+{n:"流动性",def:"资金松紧决定风险偏好",rel:["宽流动性→成长强","紧流动性→现金强"],hist:"2020无限QE"},
+{n:"政策监管",def:"规则改变导致估值重构",rel:["合规龙头","高杠杆承压","过渡果园"],hist:"2021教培"}
+];
+
+(function(){
+const view=document.getElementById("view"),nav=document.getElementById("nav"),ticker=document.getElementById("ticker");
+const mask=document.getElementById("mask"),drawer=document.getElementById("drawer"),dTitle=document.getElementById("drawer-title"),dBody=document.getElementById("drawer-body");
+document.getElementById("drawer-close").onclick=closeDrawer;mask.onclick=closeDrawer;
+let state={tab:"地图",country:"cn",reviews:JSON.parse(localStorage.getItem("bj_reviews")||"[]")};
 let tick=window.TICKER.map(x=>x.slice());
+let sim={growth:55,inflation:68,rate:72,liquidity:45,risk:62,step:0,log:[],last:null,orchard:"紧缩果园"};
 
 function openDrawer(title,html){dTitle.textContent=title;dBody.innerHTML=html;mask.style.display="block";drawer.style.display="block";}
 function closeDrawer(){mask.style.display="none";drawer.style.display="none";}
+function saveRev(text){state.reviews.unshift({id:Date.now(),text,time:new Date().toLocaleString()});state.reviews=state.reviews.slice(0,50);localStorage.setItem("bj_reviews",JSON.stringify(state.reviews));}
 
-function renderTicker(){
- ticker.innerHTML=[...tick,...tick].map(x=>`<span style="margin:0 10px"><span class="k">${x[0]}</span> <span class="c">${x[1]}</span> <span class="${x[2]>=0?'r':'g'}">${x[2]>0?'+':''}${x[2]}%</span></span>`).join("");
+function renderTicker(){ticker.innerHTML=[...tick,...tick].map(x=>`<span style="margin:0 10px"><span class="k">${x[0]}</span> <span class="c">${x[1]}</span> <span class="${x[2]>=0?'r':'g'}">${x[2]>0?'+':''}${x[2]}%</span></span>`).join("");}
+function renderNav(){nav.innerHTML=window.TABS.map(t=>`<button class="${state.tab===t?'on':''}" data-tab="${t}">${t}</button>`).join("");nav.querySelectorAll("button").forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;render();});}
+
+function countryDrawer(c){
+ const html=`
+  <div class="row"><span style="font-size:18px">${c.flag}</span><div class="title">${c.n}</div><span class="tag on">${c.sc}</span><span class="tag" style="border-color:#d15b4f">风险 ${c.risk}</span></div>
+  <div class="line k" style="margin-top:6px">${c.brief}</div>
+  ${[["政经概览",c.macro],["关键行业",c.industries.join(" / ")],["核心公司",c.companies.join(" / ")],["核心商品",c.commodities.join(" / ")],["股市",c.stock],["期货",c.futures]].map(x=>`<div class="card"><div class="title">${x[0]}</div><div class="line" style="margin-top:3px">${x[1]}</div></div>`).join("")}
+  <div class="card"><div class="title">历史政治经济环境</div>${c.history.map(h=>`<div class="line" style="margin-top:6px"><span class="c">${h[0]} ${h[1]}</span><br>${h[2]}<br><span class="k">表现：${h[3]}</span></div>`).join("")}</div>
+  <button class="tag on" id="c-save" style="margin-top:6px">保存国家观察</button>`;
+ openDrawer(c.n+" · 全部档案",html);
+ setTimeout(()=>{const b=document.getElementById("c-save");if(b)b.onclick=()=>{saveRev("观察国家："+c.n+" · "+c.sc);openDrawer("已保存",'<div class="line">已写入复盘</div>');};},0);
 }
-function renderNav(){
- nav.innerHTML=window.TABS.map(t=>`<button class="${state.tab===t?'on':''}" data-tab="${t}">${t}</button>`).join("");
- nav.querySelectorAll("button").forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;render();});
-}
+
 function renderView(){
  const tab=state.tab;
- if(tab==="态势") view.innerHTML=`
-  <div class="hud"><div class="sub">GLOBAL PULSE</div>
-   <div class="row" style="margin-top:6px">
-    <span class="tag" style="border-color:#fb7185">地缘 高</span>
-    <span class="tag" style="border-color:#f59e0b">通胀 中高</span>
-    <span class="tag" style="border-color:#f59e0b">信用 中</span>
-    <span class="tag" style="border-color:#34d399">流动性 正常</span>
-   </div></div>
-  <div class="hud"><div class="sub">LIVE SIGNAL</div>
-   ${["油价突破 → 乱世增强","利差走阔 4bp","AI 匹配 1973","汇率波动率上升"].map((x,i)=>`<div class="line" style="margin-top:4px"><span class="k">14:2${i}</span> <span class="y">${x}</span></div>`).join("")}
-  </div>
-  <div class="hud"><div class="sub">HOT EVENTS</div>
-   ${[["中东冲突升级","高"],["美联储加息预期","中高"]].map(e=>`<div class="card" data-hot="${e[0]}">${e[0]} <span class="r">[${e[1]}]</span></div>`).join("")}
-  </div>`;
-if(tab==="地图"){
- const c=window.COUNTRIES.find(x=>x.id===state.country);
- view.innerHTML=`
-  <div class="hud" style="padding:8px;overflow:hidden">
-   <div class="sub" style="margin-bottom:6px">GLOBAL SITUATION</div>
-   <div class="map" style="height:240px;background:#020812 url('deepseek_20261215_36f59d.png') center/cover no-repeat;position:relative;overflow:hidden;border-radius:10px;border:1px solid rgba(34,211,238,.25);filter:contrast(1.08) saturate(.85)">
-    <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%, transparent 35%, rgba(2,8,18,.55) 100%)"></div>
-    ${window.COUNTRIES.map(c=>{
-      const pos=[["cn","74%","38%"],["us","22%","34%"],["jp","84%","36%"],["sa","56%","46%"],["eu","49%","31%"],["ru","67%","25%"],["in","64%","48%"],["au","83%","72%"],["br","32%","65%"],["sea","78%","56%"]].find(p=>p[0]===c.id);
-      const l=pos?pos[1]:"50%",t=pos?pos[2]:"50%";
-      return `<div class="pt" style="left:${l};top:${t}" data-c="${c.id}">${c.flag} ${c.n}</div>`;
-    }).join("")}
-   </div>
-   <div class="row" style="margin-top:6px;font-size:9px;color:#94a3b8">
-    <span><span style="color:#fb7185">●</span> 高风险</span>
-    <span><span style="color:#f59e0b">●</span> 中风险</span>
-    <span><span style="color:#34d399">●</span> 低风险</span>
-    <span><span style="color:#22d3ee">●</span> 传导</span>
-   </div>
-  </div>
-  <div class="hud">
-   <div class="row"><span style="font-size:16px">${c.flag}</span><div class="title">${c.n}</div><span class="tag on">${c.sc}</span><span class="tag" style="border-color:#f59e0b">风险 ${c.risk}</span></div>
-   <div class="line k" style="margin-top:4px">${c.brief}</div>
-   ${[["政经概览",c.macro],["关键行业",c.industries.join(" / ")],["核心公司",c.companies.join(" / ")],["核心商品",c.commodities.join(" / ")],["股市",c.stock],["期货",c.futures]].map(x=>`<div class="card" data-open="${x[0]}" data-body="${x[1]}"><div class="row"><span>${x[0]}</span><span style="flex:1"></span><span class="k">展开 ›</span></div></div>`).join("")}
-   <div class="card" id="hist-country"><div class="row"><span>历史政治经济环境</span><span style="flex:1"></span><span class="k">展开 ›</span></div></div>
-  </div>`;
- view.querySelectorAll("[data-c]").forEach(el=>el.onclick=()=>{state.country=el.dataset.c;render();});
- view.querySelectorAll("[data-open]").forEach(el=>el.onclick=()=>openDrawer(c.n+" · "+el.dataset.open,`<div class="line">${el.dataset.body}</div>`));
- const hc=document.getElementById("hist-country");
- if(hc) hc.onclick=()=>{
-   const html=c.history.map((h,i)=>`<div class="card" data-hi="${i}"><div class="title">${h[0]} ${h[1]}</div><div class="k">${h[2]}</div></div>`).join("");
-   openDrawer(c.n+" · 历史政经环境",html);
-   setTimeout(()=>{dBody.querySelectorAll("[data-hi]").forEach(el=>el.onclick=()=>{const h=c.history[+el.dataset.hi];openDrawer(h[0]+" "+h[1],`<div class="line">${h[2]}<br>表现：${h[3]}</div>`);});},0);
- };
-     }
- if(tab==="推演"){
+ if(tab==="态势"){
   view.innerHTML=`
-   <div class="hud"><div class="sub">MACRO VARIABLE</div>
-    <div class="row" style="margin-top:6px">${window.VARS.map(v=>`<button class="tag ${state.varSel===v?'on':''}" data-v="${v}">${v}</button>`).join("")}</div>
-    <div class="line c" style="margin-top:8px">当前：${state.varSel}</div>
-    <div class="line k">先自己推：点选传导节点 → 提交后对照系统链</div>
+   <div class="hud"><div class="sub">GLOBAL PULSE · 寰宇态势</div>
+    <div class="row" style="margin-top:6px">
+     <span class="tag" style="border-color:#d15b4f">地缘 高</span><span class="tag" style="border-color:#d4a24c">通胀 中高</span><span class="tag" style="border-color:#d4a24c">信用 中</span><span class="tag" style="border-color:#69a38c">流动性 正常</span>
+    </div></div>
+   <div class="hud"><div class="sub">LIVE SIGNAL · 实时快讯</div>
+    ${["油价突破 → 乱世果园增强","信用利差走阔 4bp","AI 匹配 1973 石油危机","汇率波动率上升"].map((x,i)=>`<div class="line" style="margin-top:5px"><span class="k">14:2${i}</span> <span class="y">${x}</span></div>`).join("")}
    </div>
-   <div class="hud"><div class="sub">STEP 1 自己推</div>
-    <div class="row" style="margin-top:6px">${["利率↑","折现率↑","估值↓","美元↑","新兴承压","信用收缩","能源↑","通胀↑","避险↑","成长承压"].map(s=>`<button class="tag ${state.picked.includes(s)?'on':''}" data-s="${s}">${s}</button>`).join("")}</div>
-    <button class="tag on" id="submit-sim" style="margin-top:8px">提交推演</button>
-   </div>
-   ${state.submitted?`<div class="hud"><div class="sub">STEP 2 对照与匹配</div>
-    <div class="line">系统链：利率↑ → 折现率↑ → 估值↓ → 美元↑ → 信用收缩</div>
-    <div class="line g">受益：现金/短债/价值/能源</div>
-    <div class="line r">承压：成长/长久期/高杠杆</div>
-    <div class="line y">匹配果园：紧缩果园</div>
-    <button class="tag on" id="to-orch">去策略</button>
-   </div>`:""}`;
-  view.querySelectorAll("[data-v]").forEach(el=>el.onclick=()=>{state.varSel=el.dataset.v;state.picked=[];state.submitted=false;render();});
-  view.querySelectorAll("[data-s]").forEach(el=>el.onclick=()=>{if(state.submitted)return;const s=el.dataset.s;state.picked=state.picked.includes(s)?state.picked.filter(x=>x!==s):[...state.picked,s];render();});
-  const sb=document.getElementById("submit-sim"); if(sb) sb.onclick=()=>{state.submitted=true;render();};
-  const to=document.getElementById("to-orch"); if(to) to.onclick=()=>{state.tab="策略";render();};
+   <div class="hud"><div class="sub">HOT EVENTS · 热点事件</div>
+    ${[["中东冲突升级","高"],["美联储利率路径","中高"],["中国化债与地产","中"]].map(e=>`<div class="card" data-hot="${e[0]}"><div class="row"><span class="title">${e[0]}</span><span style="flex:1"></span><span class="r">[${e[1]}]</span></div></div>`).join("")}
+   </div>`;
+  view.querySelectorAll("[data-hot]").forEach(el=>el.onclick=()=>openDrawer(el.dataset.hot,`<div class="line">事件起因 → 传导链 → 受益/承压 → 匹配果园<br><br><button class="tag on" onclick="document.querySelector('[data-tab=推演]').click()">去沙盘推演</button></div>`));
  }
- if(tab==="策略") view.innerHTML=`<div class="hud"><div class="sub">ORCHARD MATRIX</div>${window.ORCH.map(o=>`<div class="card" data-orch="${o[0]}"><div class="row"><span class="title">${o[0]}</span><span style="flex:1"></span><span class="y">[${o[1]}]</span><span class="k">›</span></div></div>`).join("")}</div>`;
- if(tab==="历史") view.innerHTML=`<div class="hud"><div class="sub">HISTORY TIMELINE</div>${window.HIST.map(h=>`<div class="card" data-hist="${h[0]}"><div class="title">${h[0]}</div><div class="k">${h[1]}</div></div>`).join("")}</div>`;
- if(tab==="训练") view.innerHTML=`<div class="hud"><div class="sub">TRAINING</div>${["每日一题","情景识别训练","果园匹配训练","错题本","认知陷阱库","概念卡片"].map(x=>`<div class="card">${x}</div>`).join("")}</div>`;
- if(tab==="复盘") view.innerHTML=`<div class="hud"><div class="sub">REVIEW</div><div class="line">校准分数：命中率 61% · 高置信 58%</div><div class="line k">偏差画像：过早抄底 / 线性外推</div>${["判断：我看空成长","决策：减仓/加现金","对策：对冲/设失效条件"].map(x=>`<div class="card">${x}</div>`).join("")}<button class="tag on" id="add-rev">+ 新增判断</button></div>`;
- if(tab==="知识库") view.innerHTML=`<div class="hud"><div class="sub">KNOWLEDGE BASE</div><div class="row">${["新变量","新历史","新国家","新行业","新公司","新商品","新股市","新期货","新果园","新题目","新概念"].map(x=>`<button class="tag">+ ${x}</button>`).join("")}</div><div class="line k" style="margin-top:8px">已录入：变量 20 / 历史 50 / 国家 5 / 果园 7</div></div>`;
- if(tab==="市场") view.innerHTML=`<div class="hud"><div class="sub">MARKETS</div>${[["中国股市","上证/深成/创业板/恒指"],["美国股市","标普/纳指/道指"],["原油期货","NYMEX/ICE/上期所"],["黄金期货","COMEX/上期所"],["铁矿石期货","大商所/新交所"]].map(m=>`<div class="card" data-mkt="${m[0]}" data-mb="${m[1]}"><div class="title">${m[0]}</div><div class="k">${m[1]}</div></div>`).join("")}</div>`;
+ if(tab==="地图"){
+  const c=window.COUNTRIES.find(x=>x.id===state.country);
+  view.innerHTML=`
+   <div class="hud" style="padding:8px">
+    <div class="sub" style="margin-bottom:6px">SHANHE MAP · 点国家看全档案</div>
+    <div class="map">
+     <div class="map-veil"></div>
+     ${window.COUNTRIES.map(cc=>{
+       const pos=[["cn","72%","36%"],["us","19%","36%"],["jp","83%","33%"],["sa","52%","47%"],["eu","48%","28%"],["ru","65%","24%"],["in","60%","50%"],["au","81%","73%"],["br","29%","64%"],["sea","76%","55%"]].find(p=>p[0]===cc.id)||["","50%","50%"];
+       return `<div class="pt" style="left:${pos[1]};top:${pos[2]}" data-c="${cc.id}">${cc.flag} ${cc.n}</div>`;
+     }).join("")}
+    </div>
+    <div class="row" style="margin-top:6px;font-size:10px;color:#a68d5e">
+     <span><span style="color:#d15b4f">●</span> 高风险</span><span><span style="color:#d4a24c">●</span> 中风险</span><span><span style="color:#69a38c">●</span> 低风险</span><span><span style="color:#e2c48d">●</span> 点击弹档案</span>
+    </div>
+   </div>
+   <div class="hud">
+    <div class="row"><span style="font-size:16px">${c.flag}</span><div class="title">${c.n}</div><span class="tag on">${c.sc}</span><span class="tag" style="border-color:#d4a24c">风险 ${c.risk}</span></div>
+    <div class="line k" style="margin-top:4px">${c.brief}</div>
+    <button class="tag on" id="open-country" style="margin-top:8px">查看全部档案</button>
+   </div>`;
+  view.querySelectorAll("[data-c]").forEach(el=>el.onclick=()=>{state.country=el.dataset.c;render();const cc=window.COUNTRIES.find(x=>x.id===state.country);countryDrawer(cc);});
+  const oc=document.getElementById("open-country");if(oc)oc.onclick=()=>countryDrawer(c);
+ }
+ if(tab==="推演"){
+  const bar=(lb,v,c)=>`<div class="bar-wrap"><div class="row" style="justify-content:space-between"><span class="k">${lb}</span><span class="c">${v}</span></div><div class="bar-bg"><div class="bar-fg" style="width:${v}%;background:${c}"></div></div></div>`;
+  const ACT=[["加息25bp","rate:+10,inflation:-4,growth:-4,risk:-6"],["加息50bp","rate:+18,inflation:-7,growth:-8,risk:-12"],["降息25bp","rate:-10,inflation:+3,growth:+4,risk:+7"],["降息50bp","rate:-18,inflation:+6,growth:+8,risk:+12"],["缩表","liquidity:-12,rate:+4,risk:-5"],["扩表","liquidity:+14,rate:-4,risk:+8"],["财政刺激","growth:+8,inflation:+7,risk:+5"],["财政紧缩","growth:-8,inflation:-5,risk:-4"],["地缘升级","inflation:+8,risk:-8"],["地缘缓和","inflation:-5,risk:+7"]];
+  view.innerHTML=`
+   <div class="hud"><div class="sub">FED SANDBOX · 策略推演沙盘</div>
+    <div class="line" style="margin-top:6px">调节政策 → 看传导 → 判情景 → 配果园</div>
+    <div style="margin-top:8px">
+     ${bar("增长",sim.growth,"#69a38c")}${bar("通胀",sim.inflation,"#d4a24c")}${bar("利率/紧缩",sim.rate,"#d15b4f")}${bar("流动性",sim.liquidity,"#e2c48d")}${bar("风险偏好",sim.risk,"#9b8ac4")}
+    </div>
+    <div class="row"><span class="tag on">回合 ${sim.step}</span><span class="tag" style="border-color:#d4a24c">匹配：${sim.orchard}</span></div>
+   </div>
+   <div class="hud"><div class="sub">ACTIONS · 政策操作</div>
+    <div class="row" style="margin-top:6px">${ACT.map(a=>`<button class="tag" data-act='${a[1]}'>${a[0]}</button>`).join("")}</div>
+   </div>
+   ${sim.last?`<div class="hud"><div class="sub">TRANSMISSION · 传导结果</div>
+    <div class="line c" style="margin-top:6px">${sim.last} → 见传导链</div>
+    <div class="line">股市：<span class="${sim.risk>=50?'g':'r'}">${sim.risk>=50?'偏强/修复':'承压/杀估值'}</span> · 黄金：<span class="${sim.inflation>=60||sim.risk<=45?'y':'k'}">${sim.inflation>=60||sim.risk<=45?'避险占优':'一般'}</span></div>
+    <div class="line">原油：<span class="${sim.inflation>=60?'y':'k'}">${sim.inflation>=60?'通胀交易':'震荡'}</span> · 利率：<span class="${sim.rate>=60?'r':'g'}">${sim.rate>=60?'上行承压':'回落修复'}</span></div>
+    <div class="line y">对应果园：${sim.orchard}</div>
+    <div class="row" style="margin-top:8px"><button class="tag on" id="sim-to-orch">去策略</button><button class="tag" id="sim-save">存复盘</button><button class="tag" id="sim-reset">重置</button></div>
+   </div>`:""}
+   <div class="hud"><div class="sub">LOG · 操作记录</div>${sim.log.length?sim.log.map(l=>`<div class="line" style="margin-top:4px"><span class="k">${l.t}</span> ${l.act} → <span class="y">${l.orchard}</span></div>`).join(""):`<div class="line k">尚未操作</div>`}</div>`;
+  const clamp=v=>Math.max(0,Math.min(100,v));
+  view.querySelectorAll("[data-act]").forEach(el=>el.onclick=()=>{
+   const act=el.textContent, changes=el.dataset.act.split(",");
+   changes.forEach(p=>{const [k,d]=p.split(":");sim[k]=clamp(sim[k]+Number(d));});
+   sim.step++;sim.last=act;
+   sim.orchard=sim.inflation>=65&&sim.growth<=50?"滞胀果园":sim.risk<=40&&sim.inflation>=55?"乱世果园":sim.rate>=65&&sim.liquidity<=50?"紧缩果园":sim.growth<=35&&sim.inflation<=40?"通缩果园":sim.risk>=65&&sim.growth>=55?"盛世果园":sim.liquidity>=65&&sim.risk>=50?"托底果园":"过渡果园";
+   sim.log.unshift({t:new Date().toLocaleTimeString("zh-CN",{hour12:false}),act,orchard:sim.orchard});sim.log=sim.log.slice(0,8);render();
+  });
+  const so=document.getElementById("sim-to-orch");if(so)so.onclick=()=>{state.tab="策略";render();};
+  const ss=document.getElementById("sim-save");if(ss)ss.onclick=()=>{saveRev("推演回合"+sim.step+"："+sim.last+" → "+sim.orchard);openDrawer("已保存复盘",'<div class="line">可在复盘Tab查看</div>');};
+  const sr=document.getElementById("sim-reset");if(sr)sr.onclick=()=>{sim={growth:55,inflation:68,rate:72,liquidity:45,risk:62,step:0,log:[],last:null,orchard:"紧缩果园"};render();};
+ }
+ if(tab==="策略") view.innerHTML=`<div class="hud"><div class="sub">ORCHARD MATRIX · 果园策略</div>${window.ORCH.map(o=>`<div class="card" data-orch="${o[0]}"><div class="row"><span class="title">${o[0]}</span><span style="flex:1"></span><span class="y">[${o[1]}]</span></div></div>`).join("")}</div>`;
+ if(tab==="历史") view.innerHTML=`<div class="hud"><div class="sub">TIME AXIS · 江山时序与全球史</div>${window.HIST.map(h=>`<div class="card" data-hist="${h[0]}"><div class="title">${h[0]} · ${h[1]}</div><div class="k">${h[2]}</div></div>`).join("")}</div>`;
+ if(tab==="训练") view.innerHTML=`
+  <div class="hud"><div class="sub">KNOWLEDGE GRAPH · 知识图谱</div>
+   <div style="margin-top:6px">${window.KG.map(k=>`<span class="kg-node" data-kg="${k.n}">${k.n}</span>`).join("")}</div>
+   <div class="line k" style="margin-top:6px">点节点看：定义 / 传导 / 历史 / 果园</div>
+  </div>
+  <div class="hud"><div class="sub">TRAINING · 训练</div>${["每日一题","情景识别","果园匹配","错题本","认知陷阱"].map(x=>`<div class="card">${x}</div>`).join("")}</div>`;
+ if(tab==="复盘") view.innerHTML=`<div class="hud"><div class="sub">REVIEW · 复盘记录</div><div class="line">命中率校准 61% · 偏差：过早抄底/线性外推</div><button class="tag on" id="add-rev" style="margin-top:6px">+ 新增判断</button>${state.reviews.length?state.reviews.map(r=>`<div class="card"><div class="k">${r.time}</div><div class="line">${r.text}</div></div>`).join(""):`<div class="line k" style="margin-top:6px">暂无记录，推演或看国家时可保存</div>`}</div>`;
+ if(tab==="知识库") view.innerHTML=`<div class="hud"><div class="sub">ARCHIVE · 知识库/添加</div><div class="row">${["新变量","新历史","新国家","新公司","新商品","新果园","新题目"].map(x=>`<button class="tag">+ ${x}</button>`).join("")}</div><div class="line k" style="margin-top:8px">已录入：国家 10 / 历史 17 / 果园 9 / 期货 6 / 股市 6</div></div>`;
+ if(tab==="市场") view.innerHTML=`
+  <div class="hud"><div class="sub">STOCK · 全球股市</div>${window.MARKET.stock.map(s=>`<div class="card" data-stk="${s.n}"><div class="title">${s.n}</div><div class="k">${s.idx}</div></div>`).join("")}</div>
+  <div class="hud"><div class="sub">FUTURES · 全球期货</div>${window.MARKET.fut.map(f=>`<div class="card" data-fut="${f.n}"><div class="title">${f.n}</div><div class="k">${f.ex}</div></div>`).join("")}</div>`;
 
- view.querySelectorAll("[data-hot]").forEach(el=>el.onclick=()=>openDrawer(el.dataset.hot,`<div class="line">起因/主体/传导链/匹配果园<br><button class="tag on" onclick="document.querySelector('[data-tab=推演]').click()">去推演</button></div>`));
- view.querySelectorAll("[data-orch]").forEach(el=>el.onclick=()=>{const o=window.ORCH.find(x=>x[0]===el.dataset.orch);openDrawer(o[0],`<div class="line">风险：${o[1]}<br>配置：${o[2]}<br>回避：${o[3]}<br>仓位：${o[4]}</div>`);});
- view.querySelectorAll("[data-hist]").forEach(el=>el.onclick=()=>{const h=window.HIST.find(x=>x[0]===el.dataset.hist);openDrawer(h[0],`<div class="line">${h[1]}<br>表现：${h[2]}</div>`);});
- view.querySelectorAll("[data-mkt]").forEach(el=>el.onclick=()=>openDrawer(el.dataset.mkt,`<div class="line">${el.dataset.mb}</div>`));
- const addRev=document.getElementById("add-rev"); if(addRev) addRev.onclick=()=>openDrawer("新增复盘",`<div class="line">判断 / 决策 / 对策 + 置信度 + 验证条件</div>`);
+ view.querySelectorAll("[data-orch]").forEach(el=>el.onclick=()=>{const o=window.ORCH.find(x=>x[0]===el.dataset.orch);openDrawer(o[0],`<div class="line">风险：${o[1]}<br>配置：<span class="g">${o[2]}</span><br>回避：<span class="r">${o[3]}</span><br>仓位：${o[4]}</div>`);});
+ view.querySelectorAll("[data-hist]").forEach(el=>el.onclick=()=>{const h=window.HIST.find(x=>x[0]===el.dataset.hist);openDrawer(h[0]+" · "+h[1],`<div class="line">影响/传导：${h[2]}<br><br><button class="tag on" onclick="document.querySelector('[data-tab=推演]').click()">去推演</button></div>`);});
+ view.querySelectorAll("[data-kg]").forEach(el=>el.onclick=()=>{const k=window.KG.find(x=>x.n===el.dataset.kg);openDrawer("图谱 · "+k.n,`<div class="line">定义：${k.def}<br><br>关联：<span class="c">${k.rel.join(" / ")}</span><br><br>历史：${k.hist}</div>`);});
+ view.querySelectorAll("[data-stk]").forEach(el=>el.onclick=()=>{const s=window.MARKET.stock.find(x=>x.n===el.dataset.stk);openDrawer(s.n,`<div class="line">指数：${s.idx}<br>国家：${s.cty}<br>驱动：${s.driver}<br>传导：${s.chain}<br>受益：<span class="g">${s.win}</span><br>承压：<span class="r">${s.lose}</span><br>历史：${s.hist}</div>`);});
+ view.querySelectorAll("[data-fut]").forEach(el=>el.onclick=()=>{const f=window.MARKET.fut.find(x=>x.n===el.dataset.fut);openDrawer(f.n,`<div class="line">交易所：${f.ex}<br>国家：${f.cty}<br>驱动：${f.driver}<br>传导：${f.chain}<br>受益：<span class="g">${f.win}</span><br>承压：<span class="r">${f.lose}</span><br>历史：${f.hist}</div>`);});
+ const ar=document.getElementById("add-rev");if(ar)ar.onclick=()=>{saveRev("手动判断："+new Date().toLocaleTimeString());render();};
 }
+
 function render(){renderNav();renderView();}
 renderTicker();render();
+
 setInterval(()=>{tick=tick.map(x=>[x[0],+(x[1]*(1+(Math.random()-.5)*.004)).toFixed(2),+(x[2]+(Math.random()-.5)*.2).toFixed(2)]);renderTicker();},1600);
+
+/* 实时行情可选：Binance BTC/ETH */
+async function pullLive(){
+ try{
+  const r=await fetch("https://api.binance.com/api/v3/ticker/24hr?symbols="+encodeURIComponent(JSON.stringify(["BTCUSDT","ETHUSDT"])));
+  if(!r.ok)return;const arr=await r.json();
+  arr.forEach(a=>{const n=a.symbol==="BTCUSDT"?"BTC":"ETH",p=+a.lastPrice,c=+a.priceChangePercent;const i=tick.findIndex(x=>x[0]===n);if(i>=0)tick[i]=[n,+p.toFixed(2),+c.toFixed(2)];});
+  renderTicker();
+ }catch(e){}
+}
+pullLive();setInterval(pullLive,15000);
 })();
 </script>
 </body>
