@@ -21,7 +21,7 @@ html,body{margin:0;padding:0;background:#0c100e;color:#e6dfd0;font-family:"Songt
 .ticker{display:inline-flex;white-space:nowrap;animation:tick 32s linear infinite;font-size:11px}
 .ticker span{margin:0 14px}
 @keyframes tick{to{transform:translateX(-50%)}}
-.view{position:relative;z-index:1;padding:10px 10px 84px}
+.view{position:relative;z-index:1;padding:10px 10px 86px}
 .hud{background:linear-gradient(180deg,rgba(25,31,27,.94),rgba(15,20,17,.97));border:1px solid rgba(201,169,110,.3);border-radius:8px;padding:12px;margin-bottom:10px;position:relative}
 .hud:before,.hud:after{content:"";position:absolute;width:9px;height:9px;border-color:#c9a96e;opacity:.85}
 .hud:before{left:-1px;top:-1px;border-left:2px solid;border-top:2px solid}
@@ -32,10 +32,8 @@ html,body{margin:0;padding:0;background:#0c100e;color:#e6dfd0;font-family:"Songt
 .tag{font-size:11px;padding:5px 9px;border-radius:5px;border:1px solid rgba(201,169,110,.3);color:#c2b69f;background:rgba(201,169,110,.05);cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:4px;line-height:1.2}
 .tag.on{border-color:#d6b578;color:#f5dfb0;background:rgba(201,169,110,.18)}
 .card{padding:10px 12px;border-radius:6px;background:rgba(34,41,35,.78);border:1px solid rgba(201,169,110,.2);margin-bottom:8px;cursor:pointer;line-height:1.7}
-.card:active{border-color:#d6b578}
 .line{font-size:12px;color:#d9d1c1;line-height:1.85}
 .k{color:#8e877a}.g{color:#69a98f}.r{color:#d55d50}.y{color:#d6a44c}.c{color:#e6c88f}
-/* 底部 5 个核心 Tab，不再挤 */
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(11,15,13,.98);border-top:1px solid rgba(201,169,110,.32);display:flex;justify-content:space-around;padding:4px 2px 6px}
 .nav button{flex:1;padding:6px 2px;font-size:10.5px;color:#8e877a;background:none;border:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
 .nav button.on{color:#eccf98;border-bottom:2px solid #c9a96e}
@@ -55,7 +53,6 @@ html,body{margin:0;padding:0;background:#0c100e;color:#e6dfd0;font-family:"Songt
 .map-holder{position:relative;height:360px;border-radius:8px;overflow:hidden;border:1px solid rgba(201,169,110,.35);background:#070c0a}
 #glMap{position:absolute;inset:0;width:100%;height:100%}
 .map-holder .maplibregl-canvas{filter:sepia(.42) hue-rotate(-12deg) saturate(.8) contrast(1.08) brightness(.86)}
-/* 控件放左下角，避免和右侧标签重叠 */
 .map-ctrl{position:absolute;left:10px;bottom:10px;z-index:6;display:flex;flex-direction:column;gap:5px}
 .map-ctrl button{width:30px;height:30px;border-radius:6px;background:rgba(14,19,16,.92);border:1px solid rgba(201,169,110,.5);color:#e6c88f;font-size:14px;cursor:pointer;font-family:inherit}
 .scan{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(201,169,110,.35);pointer-events:none;overflow:hidden;z-index:4}
@@ -66,6 +63,7 @@ html,body{margin:0;padding:0;background:#0c100e;color:#e6dfd0;font-family:"Songt
 .pt.high .dot{background:#e05a4f}.pt.mid .dot{background:#d6a44c}.pt.low .dot{background:#69a98f}
 .pt .lb{position:absolute;left:0;top:6px;transform:translateX(-50%);font-size:8.5px;color:#f3dcab;background:rgba(12,16,14,.9);border:1px solid rgba(201,169,110,.45);padding:1px 4px;border-radius:3px;white-space:nowrap}
 .pt.sel .lb{border-color:#e6c88f;box-shadow:0 0 8px rgba(201,169,110,.4)}
+.pt .lv{color:#e05a4f;font-weight:700}
 .heat{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .hbox{border-radius:6px;padding:8px;cursor:pointer;border:1px solid rgba(201,169,110,.3);min-height:60px}
 .hbox .hn{font-size:11.5px;font-weight:700;color:#fff}
@@ -77,6 +75,7 @@ input[type=range]{width:100%;accent-color:#c9a96e;margin:6px 0}
 .bar-fg{height:8px;border-radius:4px;transition:width .2s}
 .kg-node{cursor:pointer}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.inp{width:100%;background:#0c100e;color:#e6dfc8;border:1px solid rgba(201,169,110,.35);border-radius:5px;padding:7px 8px;font-size:11.5px;margin-top:5px;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -106,11 +105,9 @@ input[type=range]{width:100%;accent-color:#c9a96e;margin:6px 0}
       <div class="map-ctrl"><button id="mIn">＋</button><button id="mOut">－</button><button id="mReset">⟲</button></div>
     </div>
     <div class="line k" style="margin-top:7px;font-size:10.5px">
-      <span style="color:#e05a4f">●</span> 高风险 ·
-      <span style="color:#d6a44c">●</span> 中风险 ·
-      <span style="color:#69a98f">●</span> 低风险 · <span id="mapHint">先选洲再点国</span>
+      <span style="color:#e05a4f">●</span> 高风险 · <span style="color:#d6a44c">●</span> 中风险 · <span style="color:#69a98f">●</span> 低风险 · <span id="mapHint">先选洲再点国</span>
     </div>
-    <div class="line k" style="font-size:9.5px;margin-top:2px">分区口径：按常见宏观/地缘研究习惯划分（土耳其归欧亚/欧洲过渡）</div>
+    <div class="line k" style="font-size:9.5px;margin-top:2px" id="liveLine">实时源：加载中…</div>
   </div>
   <div id="mapPanel"></div>
 </section>
@@ -122,6 +119,8 @@ input[type=range]{width:100%;accent-color:#c9a96e;margin:6px 0}
 </div>
 <script src="data1.js"></script>
 <script src="data2.js"></script>
+<script src="live.js"></script>
+<script src="ai.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
