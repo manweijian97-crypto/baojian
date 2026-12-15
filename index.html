@@ -104,74 +104,41 @@ function renderView(){
   <div class="hud"><div class="sub">HOT EVENTS</div>
    ${[["中东冲突升级","高"],["美联储加息预期","中高"]].map(e=>`<div class="card" data-hot="${e[0]}">${e[0]} <span class="r">[${e[1]}]</span></div>`).join("")}
   </div>`;
- if(tab==="地图"){
-  const c=window.COUNTRIES.find(x=>x.id===state.country);
-  view.innerHTML=`
-   <div class="hud" style="padding:8px;overflow:hidden">
-    <div class="sub" style="margin-bottom:6px">GLOBAL SITUATION</div>
-    <div class="map">
-     <svg viewBox="0 0 1000 500" style="position:absolute;inset:0;width:100%;height:100%">
-      <defs>
-       <radialGradient id="ocean2" cx="50%" cy="45%" r="70%"><stop offset="0%" stop-color="#0a2a3d"/><stop offset="100%" stop-color="#020812"/></radialGradient>
-       <filter id="glow2"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      </defs>
-      <rect width="1000" height="500" fill="url(#ocean2)"/>
-      <g stroke="rgba(34,211,238,.08)" stroke-width="1">
-       <path d="M0 100 H1000 M0 200 H1000 M0 300 H1000 M0 400 H1000"/>
-       <path d="M100 0 V500 M200 0 V500 M300 0 V500 M400 0 V500 M500 0 V500 M600 0 V500 M700 0 V500 M800 0 V500 M900 0 V500"/>
-      </g>
-      <g fill="#0b3a4d" stroke="#22d3ee" stroke-opacity=".55" stroke-width="1.2" filter="url(#glow2)">
-       <path d="M120 120 L230 100 L310 120 L340 170 L310 230 L260 270 L200 260 L150 220 L120 170 Z"/>
-       <path d="M360 80 L430 75 L450 120 L410 150 L360 125 Z"/>
-       <path d="M280 290 L340 300 L370 370 L350 450 L300 460 L270 390 L255 335 Z"/>
-       <path d="M470 130 L540 120 L590 150 L580 190 L520 205 L480 175 Z"/>
-       <path d="M480 220 L560 210 L600 270 L580 360 L520 380 L480 310 Z"/>
-       <path d="M590 110 L830 100 L920 160 L880 230 L780 250 L650 230 L590 180 Z"/>
-       <path d="M610 230 L700 230 L720 290 L660 320 L620 270 Z"/>
-       <path d="M740 280 L830 280 L850 330 L800 355 L750 330 Z"/>
-       <path d="M790 380 L890 380 L920 440 L860 480 L800 450 Z"/>
-       <path d="M915 180 L945 200 L935 250 L905 240 L895 200 Z"/>
-      </g>
-      <g fill="none" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4 4" opacity=".6">
-       <path d="M760 170 Q640 100 560 180"/><path d="M760 170 Q700 220 640 260"/><path d="M760 170 Q800 260 850 400"/><path d="M560 180 Q400 120 230 160"/>
-      </g>
-      <g filter="url(#glow2)">
-       <circle cx="640" cy="260" r="7" fill="#fb7185"/>
-       <circle cx="640" cy="260" r="15" fill="none" stroke="#fb7185" stroke-opacity=".4"/>
-       <circle cx="560" cy="180" r="5" fill="#f59e0b"/>
-       <circle cx="230" cy="160" r="5" fill="#22d3ee"/>
-       <circle cx="760" cy="170" r="5" fill="#34d399"/>
-       <circle cx="850" cy="400" r="5" fill="#f59e0b"/>
-      </g>
-     </svg>
-     ${window.COUNTRIES.map(c=>{
-       const pos=[["cn","72%","36%"],["us","20%","36%"],["jp","82%","32%"],["sa","53%","45%"],["eu","47%","27%"],["ru","65%","24%"],["in","60%","50%"],["au","80%","72%"],["br","28%","64%"],["sea","76%","54%"]].find(p=>p[0]===c.id);
-       const l=pos?pos[1]:"50%",t=pos?pos[2]:"50%";
-       return `<div class="pt" style="left:${l};top:${t}" data-c="${c.id}">${c.flag} ${c.n}</div>`;
-     }).join("")}
-    </div>
-    <div class="row" style="margin-top:6px;font-size:9px;color:#94a3b8">
-      <span><span style="color:#fb7185">●</span> 高风险</span>
-      <span><span style="color:#f59e0b">●</span> 中风险</span>
-      <span><span style="color:#34d399">●</span> 低风险</span>
-      <span><span style="color:#22d3ee">●</span> 传导</span>
-    </div>
+if(tab==="地图"){
+ const c=window.COUNTRIES.find(x=>x.id===state.country);
+ view.innerHTML=`
+  <div class="hud" style="padding:8px;overflow:hidden">
+   <div class="sub" style="margin-bottom:6px">GLOBAL SITUATION</div>
+   <div class="map" style="height:240px;background:#020812 url('deepseek_20261215_36f59d.png') center/cover no-repeat;position:relative;overflow:hidden;border-radius:10px;border:1px solid rgba(34,211,238,.25);filter:contrast(1.08) saturate(.85)">
+    <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%, transparent 35%, rgba(2,8,18,.55) 100%)"></div>
+    ${window.COUNTRIES.map(c=>{
+      const pos=[["cn","74%","38%"],["us","22%","34%"],["jp","84%","36%"],["sa","56%","46%"],["eu","49%","31%"],["ru","67%","25%"],["in","64%","48%"],["au","83%","72%"],["br","32%","65%"],["sea","78%","56%"]].find(p=>p[0]===c.id);
+      const l=pos?pos[1]:"50%",t=pos?pos[2]:"50%";
+      return `<div class="pt" style="left:${l};top:${t}" data-c="${c.id}">${c.flag} ${c.n}</div>`;
+    }).join("")}
    </div>
-   <div class="hud">
-    <div class="row"><span style="font-size:16px">${c.flag}</span><div class="title">${c.n}</div><span class="tag on">${c.sc}</span><span class="tag" style="border-color:#f59e0b">风险 ${c.risk}</span></div>
-    <div class="line k" style="margin-top:4px">${c.brief}</div>
-    ${[["政经概览",c.macro],["关键行业",c.industries.join(" / ")],["核心公司",c.companies.join(" / ")],["核心商品",c.commodities.join(" / ")],["股市",c.stock],["期货",c.futures]].map(x=>`<div class="card" data-open="${x[0]}" data-body="${x[1]}"><div class="row"><span>${x[0]}</span><span style="flex:1"></span><span class="k">展开 ›</span></div></div>`).join("")}
-    <div class="card" id="hist-country"><div class="row"><span>历史政治经济环境</span><span style="flex:1"></span><span class="k">展开 ›</span></div></div>
-   </div>`;
-  view.querySelectorAll("[data-c]").forEach(el=>el.onclick=()=>{state.country=el.dataset.c;render();});
-  view.querySelectorAll("[data-open]").forEach(el=>el.onclick=()=>openDrawer(c.n+" · "+el.dataset.open,`<div class="line">${el.dataset.body}</div>`));
-  const hc=document.getElementById("hist-country");
-  if(hc) hc.onclick=()=>{
-    const html=c.history.map((h,i)=>`<div class="card" data-hi="${i}"><div class="title">${h[0]} ${h[1]}</div><div class="k">${h[2]}</div></div>`).join("");
-    openDrawer(c.n+" · 历史政经环境",html);
-    setTimeout(()=>{dBody.querySelectorAll("[data-hi]").forEach(el=>el.onclick=()=>{const h=c.history[+el.dataset.hi];openDrawer(h[0]+" "+h[1],`<div class="line">${h[2]}<br>表现：${h[3]}</div>`);});},0);
-  };
- }
+   <div class="row" style="margin-top:6px;font-size:9px;color:#94a3b8">
+    <span><span style="color:#fb7185">●</span> 高风险</span>
+    <span><span style="color:#f59e0b">●</span> 中风险</span>
+    <span><span style="color:#34d399">●</span> 低风险</span>
+    <span><span style="color:#22d3ee">●</span> 传导</span>
+   </div>
+  </div>
+  <div class="hud">
+   <div class="row"><span style="font-size:16px">${c.flag}</span><div class="title">${c.n}</div><span class="tag on">${c.sc}</span><span class="tag" style="border-color:#f59e0b">风险 ${c.risk}</span></div>
+   <div class="line k" style="margin-top:4px">${c.brief}</div>
+   ${[["政经概览",c.macro],["关键行业",c.industries.join(" / ")],["核心公司",c.companies.join(" / ")],["核心商品",c.commodities.join(" / ")],["股市",c.stock],["期货",c.futures]].map(x=>`<div class="card" data-open="${x[0]}" data-body="${x[1]}"><div class="row"><span>${x[0]}</span><span style="flex:1"></span><span class="k">展开 ›</span></div></div>`).join("")}
+   <div class="card" id="hist-country"><div class="row"><span>历史政治经济环境</span><span style="flex:1"></span><span class="k">展开 ›</span></div></div>
+  </div>`;
+ view.querySelectorAll("[data-c]").forEach(el=>el.onclick=()=>{state.country=el.dataset.c;render();});
+ view.querySelectorAll("[data-open]").forEach(el=>el.onclick=()=>openDrawer(c.n+" · "+el.dataset.open,`<div class="line">${el.dataset.body}</div>`));
+ const hc=document.getElementById("hist-country");
+ if(hc) hc.onclick=()=>{
+   const html=c.history.map((h,i)=>`<div class="card" data-hi="${i}"><div class="title">${h[0]} ${h[1]}</div><div class="k">${h[2]}</div></div>`).join("");
+   openDrawer(c.n+" · 历史政经环境",html);
+   setTimeout(()=>{dBody.querySelectorAll("[data-hi]").forEach(el=>el.onclick=()=>{const h=c.history[+el.dataset.hi];openDrawer(h[0]+" "+h[1],`<div class="line">${h[2]}<br>表现：${h[3]}</div>`);});},0);
+ };
+     }
  if(tab==="推演"){
   view.innerHTML=`
    <div class="hud"><div class="sub">MACRO VARIABLE</div>
