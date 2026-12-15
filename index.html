@@ -189,11 +189,7 @@ function renderView(){
       <circle cx="520" cy="300" r="5" fill="#f59e0b"/>
      </g>
     </svg>
-    <div class="pt" style="left:72%;top:36%" data-c="cn">🇨🇳 中国</div>
-    <div class="pt" style="left:20%;top:36%" data-c="us">🇺🇸 美国</div>
-    <div class="pt" style="left:82%;top:32%" data-c="jp">🇯🇵 日本</div>
-    <div class="pt" style="left:53%;top:45%" data-c="sa">🇸🇦 中东</div>
-    <div class="pt" style="left:47%;top:27%" data-c="eu">🇪🇺 欧洲</div>
+    ${window.COUNTRIES.map((c,i)=>`<div class="pt" style="left:${15+((i*17)%75)}%;top:${25+((i*13)%50)}%" data-c="${c.id}">${c.flag} ${c.n}</div>`).join("")}
    </div></div>
   <div class="hud">
    <div class="row"><span style="font-size:16px">${c.flag}</span><div class="title">${c.n}</div><span class="tag on">${c.sc}</span><span class="tag" style="border-color:#f59e0b">风险 ${c.risk}</span></div>
