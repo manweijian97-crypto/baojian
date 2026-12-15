@@ -109,8 +109,76 @@ function renderView(){
  if(tab==="地图"){
   const c=window.COUNTRIES.find(x=>x.id===state.country);
   view.innerHTML=`
-   <div class="hud"><div class="sub">WORLD MAP</div>
-    <div class="map">
+   <div class="map" style="height:220px">
+<svg viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block">
+  <defs>
+    <radialGradient id="ocean" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#082033"/>
+      <stop offset="100%" stop-color="#020814"/>
+    </radialGradient>
+    <filter id="mg"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  <!-- 海洋底 -->
+  <rect width="1000" height="520" fill="url(#ocean)"/>
+
+  <!-- 经纬网格 -->
+  <g stroke="rgba(34,211,238,.10)" stroke-width="1">
+    <path d="M0 80 H1000 M0 160 H1000 M0 240 H1000 M0 320 H1000 M0 400 H1000 M0 480 H1000"/>
+    <path d="M100 0 V520 M200 0 V520 M300 0 V520 M400 0 V520 M500 0 V520 M600 0 V520 M700 0 V520 M800 0 V520 M900 0 V520"/>
+  </g>
+
+  <!-- 大陆轮廓（简化真实世界地图） -->
+  <g fill="#0b3a4a" stroke="#22d3ee" stroke-opacity=".55" stroke-width="1.2" filter="url(#mg)">
+    <!-- 北美 -->
+    <path d="M130 150 L220 120 L300 140 L330 190 L310 250 L270 300 L210 290 L170 250 L140 200 Z"/>
+    <!-- 格陵兰 -->
+    <path d="M360 90 L420 80 L440 130 L400 160 L360 130 Z"/>
+    <!-- 南美 -->
+    <path d="M290 310 L340 320 L360 390 L340 460 L300 450 L280 390 L270 340 Z"/>
+    <!-- 欧洲 -->
+    <path d="M480 140 L550 130 L590 160 L570 200 L520 210 L490 180 Z"/>
+    <!-- 非洲 -->
+    <path d="M490 220 L570 210 L600 280 L570 370 L520 360 L490 290 Z"/>
+    <!-- 亚洲 -->
+    <path d="M590 120 L820 110 L900 170 L860 240 L770 260 L660 240 L600 190 Z"/>
+    <!-- 印度/中东 -->
+    <path d="M620 230 L690 230 L710 290 L660 310 L630 270 Z"/>
+    <!-- 东南亚 -->
+    <path d="M730 280 L820 280 L840 330 L790 350 L740 330 Z"/>
+    <!-- 澳洲 -->
+    <path d="M780 380 L880 380 L910 440 L850 480 L790 450 Z"/>
+    <!-- 日本 -->
+    <path d="M910 180 L940 200 L930 250 L900 240 L890 200 Z"/>
+  </g>
+
+  <!-- 传导连线 -->
+  <g fill="none" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="5 5" opacity=".65">
+    <path d="M230 200 Q400 80 700 170"/>
+    <path d="M700 170 Q640 260 540 300"/>
+    <path d="M520 170 Q800 220 860 210"/>
+    <path d="M700 170 Q820 330 860 420"/>
+    <path d="M700 170 Q620 220 640 280"/>
+  </g>
+
+  <!-- 风险点 -->
+  <g filter="url(#mg)">
+    <circle cx="650" cy="270" r="7" fill="#fb7185"/>
+    <circle cx="650" cy="270" r="14" fill="none" stroke="#fb7185" stroke-opacity=".4"/>
+    <circle cx="520" cy="175" r="5" fill="#f59e0b"/>
+    <circle cx="230" cy="200" r="5" fill="#22d3ee"/>
+    <circle cx="720" cy="180" r="5" fill="#34d399"/>
+    <circle cx="520" cy="300" r="5" fill="#f59e0b"/>
+  </g>
+</svg>
+
+<!-- 国家可点标签 -->
+<div class="pt" style="left:72%;top:36%" data-c="cn">🇨🇳 中国</div>
+<div class="pt" style="left:20%;top:36%" data-c="us">🇺🇸 美国</div>
+<div class="pt" style="left:82%;top:32%" data-c="jp">🇯🇵 日本</div>
+<div class="pt" style="left:53%;top:45%" data-c="sa">🇸🇦 中东</div>
+<div class="pt" style="left:47%;top:27%" data-c="eu">🇪🇺 欧洲</div>
+</div>
      ${[["cn","🇨🇳 中国","70%","38%"],["us","🇺🇸 美国","18%","38%"],["jp","🇯🇵 日本","80%","32%"],["sa","🇸🇦 中东","52%","46%"],["eu","🇪🇺 欧洲","46%","28%"]].map(p=>`<div class="pt" style="left:${p[2]};top:${p[3]}" data-c="${p[0]}">${p[1]}</div>`).join("")}
     </div></div>
    <div class="hud">
