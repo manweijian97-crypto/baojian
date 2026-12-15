@@ -34,8 +34,8 @@ html,body{margin:0;padding:0;background:#030712;color:#dbeafe;font-family:ui-mon
 .mask{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55)}
 .drawer{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#071322;border-top:1px solid #22d3ee;border-radius:14px 14px 0 0;max-height:78vh;overflow-y:auto;padding:12px;box-shadow:0 -10px 30px rgba(0,0,0,.6)}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.map{position:relative;height:180px;border-radius:10px;background:#04101f;border:1px solid rgba(34,211,238,.2);overflow:hidden}
-.map .pt{position:absolute;font-size:9px;padding:2px 4px;border-radius:4px;background:rgba(34,211,238,.15);border:1px solid rgba(34,211,238,.4);color:#cffafe;cursor:pointer}
+.map{position:relative;height:240px;border-radius:10px;background:#04101f;border:1px solid rgba(34,211,238,.2);overflow:hidden}
+.map .pt{position:absolute;font-size:9px;padding:2px 4px;border-radius:4px;background:rgba(34,211,238,.15);border:1px solid rgba(34,211,238,.4);color:#cffafe;cursor:pointer;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -64,46 +64,7 @@ window.COUNTRIES=[
 ];
 window.ORCH=[["乱世果园","高","黄金/能源/必需/现金","成长/高杠杆","防御60/均衡30/进攻10"],["滞胀果园","中高","商品/通胀挂钩/价值","长债/成长","均衡偏防御"],["盛世果园","中","成长/周期/信用债/科技","过多现金","进攻60/均衡30/防御10"],["通缩果园","中低","长债/高股息/必需/现金","周期/商品","防御70/均衡20/进攻10"],["紧缩果园","中高","现金/短债/价值/能源","成长/长债","防御50/均衡40/进攻10"],["托底果园","中","政策受益/错杀/高弹性","基本面恶化","均衡偏进攻"],["过渡果园","不确定","现金/分批/对冲/黄金","满仓单边","均衡+高现金"]];
 window.HIST=[["1973 石油危机","地缘→能源→通胀→加息→成长杀估值","能源强/成长回撤"],["2008 粮食危机","天气→减产→出口限制→粮价→通胀","政策干预后回落"],["2008 金融危机","违约→信用收缩→需求塌→救市","先通缩后强刺激"],["2015 汇改","汇率波动→资本流动→收紧","短期剧烈后干预"],["2021 教培监管","政策突变→预期逆转→估值塌","行业重构"],["2022 俄乌冲突","冲突→能源粮食→通胀→加息","能源强/成长回撤"],["2023 硅谷银行","加息→浮亏→挤兑→兜底","快速救助后企稳"]];
-window.VARS=["加息","降息","地缘升级","地缘缓和","供给短缺","供给过剩","信用收缩","信用扩张","监管收紧","政策宽松","流动性危机","流动性救助","增长回升","衰退","汇率冲击","汇率稳定","财政赤字","财政紧缩","贸易摩擦","贸易缓和"];
-
-/* ========== 扩充数据 ========== */
-window.COUNTRIES=window.COUNTRIES.concat([
-{id:"ru",n:"俄罗斯",flag:"🇷🇺",sc:"乱世",risk:"高",brief:"能源与资源出口国，地缘冲突与制裁重定价。",macro:"增长受油价影响/通胀中高/利率高/卢布波动/制裁压力",industries:["能源","军工","农业","金属"],companies:["俄气","俄油","Rosatom"],commodities:["原油(出口)","天然气(出口)","小麦(出口)","镍/铝"],stock:"MOEX · 能源权重高",futures:"MOEX/ICE · 原油/天然气/小麦",history:[["1991","苏联解体","政经剧变/休克疗法","剧烈波动"],["1998","债务违约","卢布危机/违约","金融冲击"],["2014","克里米亚/制裁","地缘冲突/制裁/卢布贬值","能源强/资本外流"],["2022","俄乌冲突","制裁/能源断供/通胀","能源强/供应链重构"]]},
-{id:"in",n:"印度",flag:"🇮🇳",sc:"盛世",risk:"中",brief:"人口红利+制造服务双驱动，内需为主。",macro:"增长高/通胀中/利率中/卢比波动/外储改善",industries:["IT服务","医药","制造","能源","金融"],companies:["塔塔","信实","Infosys"],commodities:["原油(进口)","黄金(进口)","农产品"],stock:"SENSEX/NIFTY · 金融IT权重高",futures:"NSE/MCX · 指数/黄金/原油",history:[["1991","汇改/自由化","改革/开放/汇率调整","长期增长起点"],["2008","金融危机","外资流出/增长放缓","政策刺激"],["2016","废钞令","政策冲击/现金短缺","短期阵痛"],["2020","疫情冲击","需求塌缩/刺激","V型反弹"]]},
-{id:"au",n:"澳大利亚",flag:"🇦🇺",sc:"过渡",risk:"中低",brief:"资源出口国，铁矿/煤炭/农产品依赖中国需求。",macro:"增长中/通胀中/利率中/汇率商品货币",industries:["矿业","农业","金融","教育"],companies:["必和必拓","力拓","FMG"],commodities:["铁矿石(出口)","煤炭(出口)","锂(出口)","小麦"],stock:"ASX200 · 矿业金融权重高",futures:"ASX/SGX · 铁矿/煤炭/指数",history:[["2000s","资源繁荣","中国需求/商品牛市","矿业强"],["2008","金融危机","商品崩/需求降","先跌后稳"],["2020","疫情","封锁/刺激","反弹"],["2022","加息周期","利率上行/房价承压","分化"]]},
-{id:"br",n:"巴西",flag:"🇧🇷",sc:"滞胀",risk:"中高",brief:"农产品与铁矿出口国，汇率与政治周期敏感。",macro:"增长中低/通胀中高/利率高/雷亚尔波动/财政压力",industries:["农业","矿业","能源","金融"],companies:["淡水河谷","巴西石油","JBS"],commodities:["大豆(出口)","铁矿石(出口)","原油(出口)","咖啡"],stock:"Bovespa · 资源金融权重高",futures:"B3 · 商品/汇率/利率",history:[["1990s","恶性通胀","通胀失控/汇率危机","改革后稳定"],["2008","金融危机","商品崩/外资流出","先跌后稳"],["2015","政治危机/衰退","腐败调查/经济衰退","承压"],["2020","疫情","需求冲击/财政刺激","反弹"]]},
-{id:"sea",n:"东南亚",flag:"🌏",sc:"盛世",risk:"中",brief:"制造转移受益，出口依赖高，汇率敏感。",macro:"增长中高/通胀中/利率中/汇率波动/外资流入",industries:["制造","电子","旅游","农业"],companies:["台积电(台)","三星(越)","Grab"],commodities:["棕榈油(出口)","橡胶","天然气","电子元件"],stock:"STI/SET/JCI/KLCI · 金融制造",futures:"SGX/BMD · 棕榈油/橡胶/指数",history:[["1997","亚洲金融危机","汇率崩/资本外流","重创"],["2008","金融危机","出口下滑","政策刺激"],["2018","贸易摩擦","制造转移","部分受益"],["2020","疫情","旅游/出口冲击","复苏分化"]]}
-]);
-
-window.ORCH=window.ORCH.concat([
-["复苏果园","中","周期/金融/信用债","长久期债券/现金","进攻50/均衡40/防御10"],
-["过热果园","中高","商品/周期/能源","长债/成长","均衡偏进攻"]
-]);
-
-window.HIST=window.HIST.concat([
-["1997 亚洲金融危机","汇率崩→资本外流→外债压力→危机","区域经济重创"],
-["1998 LTCM","高杠杆→流动性冻结→美联储兜底","短期冲击后企稳"],
-["2000 互联网泡沫破裂","估值泡沫→加息→成长股崩","科技长熊后修复"],
-["2003 伊拉克战争","战争→油价脉冲→军工→风险偏好修复","短期波动后反弹"],
-["2010 欧债危机","主权债务→紧缩→风险偏好↓","先崩后救"],
-["2013 缩减恐慌","预期收紧→新兴市场资金流出","新兴承压"],
-["2014 页岩油/油价崩","供给↑→库存↑→油价崩","能源承压/下游受益"],
-["2016 供给侧改革","去产能→价格修复→盈利回升","上游盈利修复"],
-["2018 中美贸易摩擦","关税→供应链重构→风险偏好↓","出口承压/本土替代"],
-["2020 疫情冲击","需求骤降→政策兜底→V型反弹","先崩后救"],
-["2020 无限QE","流动性↑→风险偏好↑→成长领涨","科技/成长强"],
-["2021 供应链断供","断供→库存耗尽→涨价→替代加速","芯片/上游强"],
-["2021 教培监管","政策突变→预期逆转→估值塌","行业重构"],
-["2022 全球加息","高通胀→加息→成长杀估值","现金/短债占优"],
-["2022 俄乌冲突","冲突→能源粮食→通胀→加息","能源强/成长回撤"],
-["2023 硅谷银行","加息→浮亏→挤兑→兜底","快速救助后企稳"],
-["2024 AI行情","科技周期→盈利上修→估值抬升","科技领涨/分化"]
-]);
-
-window.VARS=window.VARS.concat([
-"AI周期","科技监管","产业补贴","去全球化","城市化","人口老龄化","能源转型","地缘缓和"
-]);
-(function(){
+window.VARS=["加息","降息","地缘升级","地缘缓和","供给短缺","供给过剩","信用收缩","信用扩张","监管收紧","政策宽松","流动性危机","流动性救助","增长回升","衰退","汇率冲击","汇率稳定","财政赤字","财政紧缩","贸易摩擦","贸易缓和"];(function(){
 const view=document.getElementById("view");
 const nav=document.getElementById("nav");
 const ticker=document.getElementById("ticker");
@@ -144,67 +105,72 @@ function renderView(){
    ${[["中东冲突升级","高"],["美联储加息预期","中高"]].map(e=>`<div class="card" data-hot="${e[0]}">${e[0]} <span class="r">[${e[1]}]</span></div>`).join("")}
   </div>`;
  if(tab==="地图"){
- const c=window.COUNTRIES.find(x=>x.id===state.country);
- view.innerHTML=`
-  <div class="hud"><div class="sub">WORLD MAP</div>
-   <div class="map" style="height:220px">
-    <svg viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block">
-     <defs>
-      <radialGradient id="ocean" cx="50%" cy="45%" r="70%">
-       <stop offset="0%" stop-color="#082033"/>
-       <stop offset="100%" stop-color="#020814"/>
-      </radialGradient>
-      <filter id="mg"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-     </defs>
-     <rect width="1000" height="520" fill="url(#ocean)"/>
-     <g stroke="rgba(34,211,238,.10)" stroke-width="1">
-      <path d="M0 80 H1000 M0 160 H1000 M0 240 H1000 M0 320 H1000 M0 400 H1000 M0 480 H1000"/>
-      <path d="M100 0 V520 M200 0 V520 M300 0 V520 M400 0 V520 M500 0 V520 M600 0 V520 M700 0 V520 M800 0 V520 M900 0 V520"/>
-     </g>
-     <g fill="#0b3a4a" stroke="#22d3ee" stroke-opacity=".55" stroke-width="1.2" filter="url(#mg)">
-      <path d="M130 150 L220 120 L300 140 L330 190 L310 250 L270 300 L210 290 L170 250 L140 200 Z"/>
-      <path d="M360 90 L420 80 L440 130 L400 160 L360 130 Z"/>
-      <path d="M290 310 L340 320 L360 390 L340 460 L300 450 L280 390 L270 340 Z"/>
-      <path d="M480 140 L550 130 L590 160 L570 200 L520 210 L490 180 Z"/>
-      <path d="M490 220 L570 210 L600 280 L570 370 L520 360 L490 290 Z"/>
-      <path d="M590 120 L820 110 L900 170 L860 240 L770 260 L660 240 L600 190 Z"/>
-      <path d="M620 230 L690 230 L710 290 L660 310 L630 270 Z"/>
-      <path d="M730 280 L820 280 L840 330 L790 350 L740 330 Z"/>
-      <path d="M780 380 L880 380 L910 440 L850 480 L790 450 Z"/>
-      <path d="M910 180 L940 200 L930 250 L900 240 L890 200 Z"/>
-     </g>
-     <g fill="none" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="5 5" opacity=".65">
-      <path d="M230 200 Q400 80 700 170"/>
-      <path d="M700 170 Q640 260 540 300"/>
-      <path d="M520 170 Q800 220 860 210"/>
-      <path d="M700 170 Q820 330 860 420"/>
-      <path d="M700 170 Q620 220 640 280"/>
-     </g>
-     <g filter="url(#mg)">
-      <circle cx="650" cy="270" r="7" fill="#fb7185"/>
-      <circle cx="650" cy="270" r="14" fill="none" stroke="#fb7185" stroke-opacity=".4"/>
-      <circle cx="520" cy="175" r="5" fill="#f59e0b"/>
-      <circle cx="230" cy="200" r="5" fill="#22d3ee"/>
-      <circle cx="720" cy="180" r="5" fill="#34d399"/>
-      <circle cx="520" cy="300" r="5" fill="#f59e0b"/>
-     </g>
-    </svg>
-    ${window.COUNTRIES.map((c,i)=>`<div class="pt" style="left:${15+((i*17)%75)}%;top:${25+((i*13)%50)}%" data-c="${c.id}">${c.flag} ${c.n}</div>`).join("")}
-   </div></div>
-  <div class="hud">
-   <div class="row"><span style="font-size:16px">${c.flag}</span><div class="title">${c.n}</div><span class="tag on">${c.sc}</span><span class="tag" style="border-color:#f59e0b">风险 ${c.risk}</span></div>
-   <div class="line k" style="margin-top:4px">${c.brief}</div>
-   ${[["政经概览",c.macro],["关键行业",c.industries.join(" / ")],["核心公司",c.companies.join(" / ")],["核心商品",c.commodities.join(" / ")],["股市",c.stock],["期货",c.futures]].map(x=>`<div class="card" data-open="${x[0]}" data-body="${x[1]}"><div class="row"><span>${x[0]}</span><span style="flex:1"></span><span class="k">展开 ›</span></div></div>`).join("")}
-   <div class="card" id="hist-country"><div class="row"><span>历史政治经济环境</span><span style="flex:1"></span><span class="k">展开 ›</span></div></div>
-  </div>`;
- view.querySelectorAll("[data-c]").forEach(el=>el.onclick=()=>{state.country=el.dataset.c;render();});
- view.querySelectorAll("[data-open]").forEach(el=>el.onclick=()=>openDrawer(c.n+" · "+el.dataset.open,`<div class="line">${el.dataset.body}</div>`));
- const hc=document.getElementById("hist-country");
- if(hc) hc.onclick=()=>{
-   const html=c.history.map((h,i)=>`<div class="card" data-hi="${i}"><div class="title">${h[0]} ${h[1]}</div><div class="k">${h[2]}</div></div>`).join("");
-   openDrawer(c.n+" · 历史政经环境",html);
-   setTimeout(()=>{dBody.querySelectorAll("[data-hi]").forEach(el=>el.onclick=()=>{const h=c.history[+el.dataset.hi];openDrawer(h[0]+" "+h[1],`<div class="line">${h[2]}<br>表现：${h[3]}</div>`);});},0);
- };
+  const c=window.COUNTRIES.find(x=>x.id===state.country);
+  view.innerHTML=`
+   <div class="hud" style="padding:8px;overflow:hidden">
+    <div class="sub" style="margin-bottom:6px">GLOBAL SITUATION</div>
+    <div class="map">
+     <svg viewBox="0 0 1000 500" style="position:absolute;inset:0;width:100%;height:100%">
+      <defs>
+       <radialGradient id="ocean2" cx="50%" cy="45%" r="70%"><stop offset="0%" stop-color="#0a2a3d"/><stop offset="100%" stop-color="#020812"/></radialGradient>
+       <filter id="glow2"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="1000" height="500" fill="url(#ocean2)"/>
+      <g stroke="rgba(34,211,238,.08)" stroke-width="1">
+       <path d="M0 100 H1000 M0 200 H1000 M0 300 H1000 M0 400 H1000"/>
+       <path d="M100 0 V500 M200 0 V500 M300 0 V500 M400 0 V500 M500 0 V500 M600 0 V500 M700 0 V500 M800 0 V500 M900 0 V500"/>
+      </g>
+      <g fill="#0b3a4d" stroke="#22d3ee" stroke-opacity=".55" stroke-width="1.2" filter="url(#glow2)">
+       <path d="M120 120 L230 100 L310 120 L340 170 L310 230 L260 270 L200 260 L150 220 L120 170 Z"/>
+       <path d="M360 80 L430 75 L450 120 L410 150 L360 125 Z"/>
+       <path d="M280 290 L340 300 L370 370 L350 450 L300 460 L270 390 L255 335 Z"/>
+       <path d="M470 130 L540 120 L590 150 L580 190 L520 205 L480 175 Z"/>
+       <path d="M480 220 L560 210 L600 270 L580 360 L520 380 L480 310 Z"/>
+       <path d="M590 110 L830 100 L920 160 L880 230 L780 250 L650 230 L590 180 Z"/>
+       <path d="M610 230 L700 230 L720 290 L660 320 L620 270 Z"/>
+       <path d="M740 280 L830 280 L850 330 L800 355 L750 330 Z"/>
+       <path d="M790 380 L890 380 L920 440 L860 480 L800 450 Z"/>
+       <path d="M915 180 L945 200 L935 250 L905 240 L895 200 Z"/>
+      </g>
+      <g fill="none" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4 4" opacity=".6">
+       <path d="M760 170 Q640 100 560 180"/><path d="M760 170 Q700 220 640 260"/><path d="M760 170 Q800 260 850 400"/><path d="M560 180 Q400 120 230 160"/>
+      </g>
+      <g filter="url(#glow2)">
+       <circle cx="640" cy="260" r="7" fill="#fb7185"/>
+       <circle cx="640" cy="260" r="15" fill="none" stroke="#fb7185" stroke-opacity=".4"/>
+       <circle cx="560" cy="180" r="5" fill="#f59e0b"/>
+       <circle cx="230" cy="160" r="5" fill="#22d3ee"/>
+       <circle cx="760" cy="170" r="5" fill="#34d399"/>
+       <circle cx="850" cy="400" r="5" fill="#f59e0b"/>
+      </g>
+     </svg>
+     ${window.COUNTRIES.map(c=>{
+       const pos=[["cn","72%","36%"],["us","20%","36%"],["jp","82%","32%"],["sa","53%","45%"],["eu","47%","27%"],["ru","65%","24%"],["in","60%","50%"],["au","80%","72%"],["br","28%","64%"],["sea","76%","54%"]].find(p=>p[0]===c.id);
+       const l=pos?pos[1]:"50%",t=pos?pos[2]:"50%";
+       return `<div class="pt" style="left:${l};top:${t}" data-c="${c.id}">${c.flag} ${c.n}</div>`;
+     }).join("")}
+    </div>
+    <div class="row" style="margin-top:6px;font-size:9px;color:#94a3b8">
+      <span><span style="color:#fb7185">●</span> 高风险</span>
+      <span><span style="color:#f59e0b">●</span> 中风险</span>
+      <span><span style="color:#34d399">●</span> 低风险</span>
+      <span><span style="color:#22d3ee">●</span> 传导</span>
+    </div>
+   </div>
+   <div class="hud">
+    <div class="row"><span style="font-size:16px">${c.flag}</span><div class="title">${c.n}</div><span class="tag on">${c.sc}</span><span class="tag" style="border-color:#f59e0b">风险 ${c.risk}</span></div>
+    <div class="line k" style="margin-top:4px">${c.brief}</div>
+    ${[["政经概览",c.macro],["关键行业",c.industries.join(" / ")],["核心公司",c.companies.join(" / ")],["核心商品",c.commodities.join(" / ")],["股市",c.stock],["期货",c.futures]].map(x=>`<div class="card" data-open="${x[0]}" data-body="${x[1]}"><div class="row"><span>${x[0]}</span><span style="flex:1"></span><span class="k">展开 ›</span></div></div>`).join("")}
+    <div class="card" id="hist-country"><div class="row"><span>历史政治经济环境</span><span style="flex:1"></span><span class="k">展开 ›</span></div></div>
+   </div>`;
+  view.querySelectorAll("[data-c]").forEach(el=>el.onclick=()=>{state.country=el.dataset.c;render();});
+  view.querySelectorAll("[data-open]").forEach(el=>el.onclick=()=>openDrawer(c.n+" · "+el.dataset.open,`<div class="line">${el.dataset.body}</div>`));
+  const hc=document.getElementById("hist-country");
+  if(hc) hc.onclick=()=>{
+    const html=c.history.map((h,i)=>`<div class="card" data-hi="${i}"><div class="title">${h[0]} ${h[1]}</div><div class="k">${h[2]}</div></div>`).join("");
+    openDrawer(c.n+" · 历史政经环境",html);
+    setTimeout(()=>{dBody.querySelectorAll("[data-hi]").forEach(el=>el.onclick=()=>{const h=c.history[+el.dataset.hi];openDrawer(h[0]+" "+h[1],`<div class="line">${h[2]}<br>表现：${h[3]}</div>`);});},0);
+  };
  }
  if(tab==="推演"){
   view.innerHTML=`
